@@ -2,16 +2,18 @@
 layout: default
 ---
 {% assign releases = site.releases | where: 'artist', page.slug | sort: 'cat' | reverse %}
-{% assign lists = site.playlists | where: 'artist', page.slug | where_exp: 'p', 'p.listed != false' | sort: 'year' | reverse %}
+{% comment %}An artist page lists all of its playlists, unlisted ones included; `listed: false` only keeps a playlist off /playlists/ and out of search engines.{% endcomment %}
+{% assign lists = site.playlists | where: 'artist', page.slug | sort: 'year' | reverse %}
     <section class="page-head">
       <p class="kicker">{% if page.roster == false %}From the archive{% else %}Artist{% endif %}{% if page.where %} &middot; {{ page.where }}{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>
     </section>
 
     {% assign about = content | strip %}
-    {% if about != '' or page.photo or page.where or page.members or page.links %}
+    {% assign n = 0 %}
+    {% if about != '' or page.photo or page.where or page.members or page.links %}{% assign n = n | plus: 1 %}
     <section class="block">
-      <h2 class="label">01 &mdash; About</h2>
+      <h2 class="label">0{{ n }} &mdash; About</h2>
       <div class="about">
         <div class="prose">
           {{ content }}
@@ -30,18 +32,18 @@ layout: default
     </section>
     {% endif %}
 
-    {% if releases.size > 0 %}
+    {% if releases.size > 0 %}{% assign n = n | plus: 1 %}
     <section class="block">
-      <h2 class="label">02 &mdash; Releases on Some Total</h2>
+      <h2 class="label">0{{ n }} &mdash; Releases on Some Total</h2>
       <ul class="releases">
         {% for r in releases %}{% include release-card.html release=r hide_artist=true %}{% endfor %}
       </ul>
     </section>
     {% endif %}
 
-    {% if lists.size > 0 %}
+    {% if lists.size > 0 %}{% assign n = n | plus: 1 %}
     <section class="block">
-      <h2 class="label">{% if releases.size > 0 %}03{% else %}02{% endif %} &mdash; Playlists</h2>
+      <h2 class="label">0{{ n }} &mdash; Playlists</h2>
       <ul class="releases">
         {% for p in lists %}{% include playlist-card.html playlist=p hide_artist=true %}{% endfor %}
       </ul>

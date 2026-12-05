@@ -11,7 +11,7 @@ collections:
     permalink: /releases/:name/
   playlists:
     output: true
-    permalink: /playlists/:name/
+    permalink: /playlists/:path/
 
 # Where playlist audio lives: the Cloudflare R2 bucket's address (planned; not
 # live until sometotal.com's DNS is on Cloudflare). A playlist's `audio:`

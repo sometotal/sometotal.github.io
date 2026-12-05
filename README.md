@@ -15,7 +15,8 @@ Copy an existing file and edit the front matter to add a new one. Preview locall
 
 ## Playlists
 
-Playlists live in `_playlists/<slug>.md` and get a page at `/playlists/<slug>/`.
+Playlists live in `_playlists/<band>/<slug>.md` and get a page at
+`/playlists/<band>/<slug>/` (for example `_playlists/joe-sepi/system-and-station-in-town.md`).
 The top of the file holds the title, band, year, cover art, an optional photo,
 credits and the track list; anything below the second `---` is the
 description. Audio isn't stored here: `audio:` says where the files are,
@@ -26,13 +27,14 @@ To start one from a folder of audio on your computer:
 
     node scripts/new-playlist.js ~/Music/basement-tapes --artist least-best-beast --year 2017
 
-That writes `_playlists/basement-tapes.md` with every track listed (titles and
+That writes `_playlists/least-best-beast/basement-tapes.md` with every track listed (titles and
 lengths read from the files; lengths need ffmpeg installed). Add `--upload`
 to also copy the audio to R2. Then fill in the description, photo and credits.
 
-- New playlists start as `listed: false`: the page works for anyone with the
-  link, but it isn't shown on the site and search engines are asked to skip it.
-  Change it to `listed: true` to show it on `/playlists/` and the artist's page.
+- Every playlist shows on its artist's page. New ones start as
+  `listed: false`, which keeps them off the main `/playlists/` page and asks
+  search engines to skip them. Change it to `listed: true` to show it on
+  `/playlists/` too.
 - For a band without an artist page, use `band: "Band Name"` instead of `artist:`.
 - Old bands and solo stuff that aren't "on the label" can still get an artist
   page (bio, photo, members, all their playlists in one place) without joining
