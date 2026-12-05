@@ -416,7 +416,7 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
 .buy .cta { margin-top: 0; }
 .buy .more { font-family: var(--mono); font-size: 14px; text-underline-offset: 3px; }
 .buy .more:hover { color: var(--hot); }
-.player { display: block; width: 100%; height: 120px; border: 0; margin-top: 28px; }
+.player { display: block; width: 350px; max-width: 100%; border: 0; margin: 0 auto; }
 
 .tracks {
   list-style: none;

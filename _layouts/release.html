@@ -11,7 +11,14 @@ layout: default
 
     <section class="block">
       <div class="release-main">
+        {% if page.bandcamp_embed %}
+        {% assign n = page.tracks.size | default: 0 %}
+        {% if page.bandcamp_embed contains 'track=' %}{% assign h = 470 %}{% else %}{% assign h = n | times: 33 | plus: 470 %}{% endif %}
+        {% if page.bandcamp_package %}{% assign h = h | plus: 53 %}{% endif %}
+        <iframe class="player" style="height: {{ h }}px;" title="{{ page.title }} by {{ a.title }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/{% if page.bandcamp_package %}package={{ page.bandcamp_package }}/{% endif %}transparent=true/" seamless loading="lazy"><a href="{{ page.bandcamp }}">{{ page.title }} by {{ a.title }}</a></iframe>
+        {% else %}
         <img class="cover" src="{{ page.cover }}" alt="{{ page.title }} cover art">
+        {% endif %}
         <div>
           <ul class="facts">
             <li><span>Catalog</span><span>{{ page.cat }}</span></li>
@@ -23,14 +30,11 @@ layout: default
             <a class="cta" href="{{ page.bandcamp }}">Listen &amp; buy on Bandcamp</a>
             {% if page.more %}<a class="more" href="{{ page.more }}">More about this record &rarr;</a>{% endif %}
           </p>
-          {% if page.bandcamp_embed %}
-          <iframe class="player" title="{{ page.title }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=f1efe9/linkcol=ff4a1c/tracklist=false/artwork=none/transparent=true/" seamless loading="lazy"></iframe>
-          {% endif %}
         </div>
       </div>
     </section>
 
-    {% if page.tracks %}
+    {% if page.tracks and page.bandcamp_embed == nil %}
     <section class="block">
       <h2 class="label">Tracklist</h2>
       <ol class="tracks">
