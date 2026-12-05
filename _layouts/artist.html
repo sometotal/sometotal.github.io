@@ -2,8 +2,8 @@
 layout: default
 ---
 {% assign releases = site.releases | where: 'artist', page.slug | sort: 'cat' | reverse %}
-{% comment %}An artist page lists all of its playlists, unlisted ones included; `listed: false` only keeps a playlist off /playlists/ and out of search engines.{% endcomment %}
-{% assign lists = site.playlists | where: 'artist', page.slug | sort: 'year' | reverse %}
+{% comment %}Only listed playlists show here. `listed: false` playlists are link-only: never shown on any page.{% endcomment %}
+{% assign lists = site.playlists | where: 'artist', page.slug | where_exp: 'p', 'p.listed == true' | sort: 'year' | reverse %}
     <section class="page-head">
       <p class="kicker">{% if page.roster == false %}From the archive{% else %}Artist{% endif %}{% if page.where %} &middot; {{ page.where }}{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>

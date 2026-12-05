@@ -31,10 +31,11 @@ That writes `_playlists/least-best-beast/basement-tapes.md` with every track lis
 lengths read from the files; lengths need ffmpeg installed). Add `--upload`
 to also copy the audio to R2. Then fill in the description, photo and credits.
 
-- Every playlist shows on its artist's page. New ones start as
-  `listed: false`, which keeps them off the main `/playlists/` page and asks
-  search engines to skip them. Change it to `listed: true` to show it on
-  `/playlists/` too.
+- `listed: true` makes a playlist public: it shows on its artist's page and on
+  `/playlists/`. Anything else (new ones start as `listed: false`) is
+  link-only: no page links to it and search engines are asked to skip it, but
+  anyone with the link can listen. Note this repo is public on GitHub, so the
+  playlist files themselves can be found there.
 - For a band without an artist page, use `band: "Band Name"` instead of `artist:`.
 - Old bands and solo stuff that aren't "on the label" can still get an artist
   page (bio, photo, members, all their playlists in one place) without joining

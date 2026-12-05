@@ -5,7 +5,7 @@ layout: default
 {% assign band = a.title | default: page.band %}
 {% if page.audio contains '://' %}{% assign base = page.audio %}{% else %}{% assign base = site.audio_base | append: page.audio %}{% endif %}
     <section class="page-head">
-      <p class="kicker">Playlist{% if page.year %} &middot; {{ page.year }}{% endif %}{% if page.listed == false %} &middot; Unlisted{% endif %}</p>
+      <p class="kicker">Playlist{% if page.year %} &middot; {{ page.year }}{% endif %}{% if page.listed != true %} &middot; Unlisted{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>
       {% if band %}<p class="page-sub">{% if a %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ band }}{% endif %}</p>{% endif %}
     </section>

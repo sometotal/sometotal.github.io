@@ -4,7 +4,7 @@ title: Playlists
 permalink: /playlists/
 summary: Playlists from the Some Total family of bands, old and new.
 ---
-{% assign lists = site.playlists | where_exp: 'p', 'p.listed != false' | sort: 'year' | reverse %}
+{% assign lists = site.playlists | where_exp: 'p', 'p.listed == true' | sort: 'year' | reverse %}
     <section class="page-head">
       <p class="kicker">Listen</p>
       <h1 class="page-title">Playlists</h1>
