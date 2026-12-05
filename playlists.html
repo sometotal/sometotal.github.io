@@ -10,22 +10,19 @@ Hidden on purpose: nothing links here and search engines are asked to skip it.
 It lists every playlist, link-only ones included, for people who know the address.
 Artist pages only show playlists marked `listed: true`.
 {% endcomment %}
-{% assign bands = site.pages | where: 'layout', 'playlist-band' | sort: 'title' %}
+{% assign lists = site.playlists | sort: 'title' %}
     <section class="page-head">
       <p class="kicker">Listen</p>
       <h1 class="page-title">Playlists</h1>
       <p class="page-sub">Works in progress, demos, and old and new odds and ends.</p>
     </section>
 
-    {% for b in bands %}
-    {% assign lists = '' | split: '' %}{% assign prefix = '_playlists/' | append: b.band | append: '/' %}
-    {% for p in site.playlists %}{% if p.relative_path contains prefix %}{% assign lists = lists | push: p %}{% endif %}{% endfor %}
-    {% if lists.size > 0 %}
     <section class="block">
-      <h2 class="label"><a href="{{ b.url }}">{{ b.title }} &rarr;</a></h2>
+      {% if lists.size > 0 %}
       <ul class="releases">
-        {% assign lists = lists | sort: 'title' %}{% for p in lists %}{% include playlist-card.html playlist=p hide_artist=true %}{% endfor %}
+        {% for p in lists %}{% include playlist-card.html playlist=p %}{% endfor %}
       </ul>
+      {% else %}
+      <p class="prose">More soon.</p>
+      {% endif %}
     </section>
-    {% endif %}
-    {% endfor %}

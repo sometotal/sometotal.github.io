@@ -19,7 +19,8 @@ Playlists are a hidden corner of the site: nothing on the public pages links
 to them and search engines are asked to skip them, so only people who know the
 address find them.
 
-- `/playlists/` lists every playlist, grouped by band.
+- `/playlists/` lists every playlist in one grid; each card names its band,
+  linking to that band's page.
 - `/playlists/<band>/` is a band's page: all of its playlists. It comes from
   `playlists/<band>/index.html` (`title:` is the band's name; `artist:` links
   to its label page in `_artists/`, for label bands). Anything written below
