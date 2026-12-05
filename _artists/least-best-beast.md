@@ -2,6 +2,8 @@
 title: Least Best Beast
 where: Peekskill, NY
 order: 2
+photo: /images/least-best-beast.jpg
+photo_alt: Least Best Beast
 summary: Post-punk trio from Peekskill, NY, playing out of the basement of a tattoo shop.
 members:
   - Joe Sepi (guitar, vocals)
