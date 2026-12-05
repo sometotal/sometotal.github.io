@@ -558,7 +558,14 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
   cursor: pointer;
   transition: padding 0.15s, color 0.15s;
 }
-.pl-tracks button:hover { color: var(--hot); padding-left: 8px; }
+/* Orange means "playing" only. Hover just nudges and underlines the row, and
+   only on real pointers: phones keep :hover on the last tapped row, which left
+   the first-tapped track looking like it was still playing. */
+@media (hover: hover) and (pointer: fine) {
+  .pl-tracks button:hover { padding-left: 8px; }
+  .pl-tracks button:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+}
+.pl-tracks button:focus-visible { outline: 2px solid var(--hot); outline-offset: -2px; }
 .pl-tracks .n { font-family: var(--mono); font-size: 13px; color: var(--hot); }
 .pl-tracks .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pl-tracks .name { font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; overflow-wrap: anywhere; }
