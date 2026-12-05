@@ -4,7 +4,7 @@ layout: default
 {% include playlist-band.html playlist=page %}
 {% if page.audio contains '://' %}{% assign base = page.audio %}{% else %}{% assign base = site.audio_base | append: page.audio %}{% endif %}
     <section class="page-head">
-      <p class="kicker"><a href="/playlists/">Playlist</a>{% if page.year %} &middot; {{ page.year }}{% endif %}{% if page.listed != true %} &middot; Unlisted{% endif %}</p>
+      <p class="kicker"><a href="/playlists/">Playlist</a>{% if page.year %} &middot; {{ page.year }}{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>
       {% if band %}<p class="page-sub"><a href="{{ band.url }}">{{ band.title }}</a></p>{% elsif page.band %}<p class="page-sub">{{ page.band }}</p>{% endif %}
     </section>
