@@ -34,6 +34,10 @@ to also copy the audio to R2. Then fill in the description, photo and credits.
   link, but it isn't shown on the site and search engines are asked to skip it.
   Change it to `listed: true` to show it on `/playlists/` and the artist's page.
 - For a band without an artist page, use `band: "Band Name"` instead of `artist:`.
+- Old bands and solo stuff that aren't "on the label" can still get an artist
+  page (bio, photo, members, all their playlists in one place) without joining
+  the roster: add `roster: false` to the artist file. They're left out of the
+  homepage's Artists list and count, and their page says "From the archive".
 - Each track can have a `note:` and a `year:`, shown under its title.
 - Put images in `images/playlists/`. `cover:` is the square art next to the
   player; `photo:` (with `photo_caption:`) sits beside the description.
