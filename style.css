@@ -447,3 +447,5 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
 
 .credits li span:first-child { white-space: nowrap; }
 .credits li span:last-child { max-width: 32ch; }
+.artist-aside { align-self: start; }
+.artist-aside .facts { align-self: auto; }

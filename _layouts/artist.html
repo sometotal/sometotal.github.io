@@ -11,9 +11,10 @@ layout: default
       <h2 class="label">01 &mdash; About</h2>
       <div class="about">
         <div class="prose">
-          {% if page.photo %}<img class="photo" src="{{ page.photo }}" alt="{{ page.title }}">{% endif %}
           {{ content }}
         </div>
+        <aside class="artist-aside">
+        {% if page.photo %}<img class="photo" src="{{ page.photo }}" alt="{{ page.photo_alt | default: page.title }}">{% endif %}
         <ul class="facts">
           <li><span>From</span><span>{{ page.where }}</span></li>
           {% for m in page.members %}<li><span>{% if forloop.first %}Members{% endif %}</span><span>{{ m }}</span></li>
@@ -21,6 +22,7 @@ layout: default
           {% for l in page.links %}<li><span>{% if forloop.first %}Links{% endif %}</span><span><a href="{{ l.url }}">{{ l.name }} &rarr;</a></span></li>
           {% endfor %}
         </ul>
+        </aside>
       </div>
     </section>
 

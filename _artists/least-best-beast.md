@@ -10,6 +10,7 @@ members:
 links:
   - { name: Website, url: "https://leastbestbeast.com/" }
   - { name: Bandcamp, url: "https://leastbestbeast.bandcamp.com/" }
+  - { name: Instagram, url: "https://www.instagram.com/leastbestbeast/" }
   - { name: Facebook, url: "https://www.facebook.com/leastbestbeast" }
 ---
 Least Best Beast is three punks making noise in the basement of a tattoo shop
