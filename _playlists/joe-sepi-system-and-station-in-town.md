@@ -1,6 +1,6 @@
 ---
 title: "System And Station In Town"
-artist: discount-fireworks
+artist: joe-sepi
 # year: 2017
 listed: false        # true = show it on the site; false = only people with the link
 # summary: "One line, used in link previews"

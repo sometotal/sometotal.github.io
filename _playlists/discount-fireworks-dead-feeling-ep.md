@@ -1,5 +1,5 @@
 ---
-title: "Dead Feeling EP"
+title: "Dead Feeling EP (WIP)"
 artist: discount-fireworks
 # year: 2017
 listed: false        # true = show it on the site; false = only people with the link
