@@ -2,13 +2,19 @@
 layout: default
 title: Playlists
 permalink: /playlists/
+noindex: true
 summary: Playlists from the Some Total family of bands, old and new.
 ---
-{% assign lists = site.playlists | where_exp: 'p', 'p.listed == true' | sort: 'year' | reverse %}
+{% comment %}
+Hidden on purpose: nothing links here and search engines are asked to skip it.
+It lists every playlist, link-only ones included, for people who know the address.
+Artist pages only show playlists marked `listed: true`.
+{% endcomment %}
+{% assign lists = site.playlists | sort: 'title' | sort: 'path' %}
     <section class="page-head">
       <p class="kicker">Listen</p>
       <h1 class="page-title">Playlists</h1>
-      <p class="page-sub">Demos, live sets and odds and ends from the archive.</p>
+      <p class="page-sub">Demos, works in progress and odds and ends from the archive.</p>
     </section>
 
     <section class="block">
