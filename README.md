@@ -12,3 +12,29 @@ The site is built by GitHub Pages' built-in Jekyll.
 
 Copy an existing file and edit the front matter to add a new one. Preview locally with
 `jekyll serve`.
+
+## Playlists
+
+Playlists live in `_playlists/<slug>.md` and get a page at `/playlists/<slug>/`.
+The top of the file holds the title, band, year, cover art, an optional photo,
+credits and the track list; anything below the second `---` is the
+description. Audio isn't stored here: `audio:` says where the files are,
+either a folder under `audio_base` (set in `_config.yml`, the R2 bucket) or a
+full https:// address.
+
+To start one from a folder of audio on your computer:
+
+    node scripts/new-playlist.js ~/Music/basement-tapes --artist least-best-beast --year 2017
+
+That writes `_playlists/basement-tapes.md` with every track listed (titles and
+lengths read from the files; lengths need ffmpeg installed). Add `--upload`
+to also copy the audio to R2. Then fill in the description, photo and credits.
+
+- New playlists start as `listed: false`: the page works for anyone with the
+  link, but it isn't shown on the site and search engines are asked to skip it.
+  Change it to `listed: true` to show it on `/playlists/` and the artist's page.
+- For a band without an artist page, use `band: "Band Name"` instead of `artist:`.
+- Each track can have a `note:` and a `year:`, shown under its title.
+- Put images in `images/playlists/`. `cover:` is the square art next to the
+  player; `photo:` (with `photo_caption:`) sits beside the description.
+- The player is `player.js`; its styles are at the end of `style.css`.

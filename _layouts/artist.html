@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign releases = site.releases | where: 'artist', page.slug | sort: 'cat' | reverse %}
+{% assign lists = site.playlists | where: 'artist', page.slug | where_exp: 'p', 'p.listed != false' | sort: 'year' | reverse %}
     <section class="page-head">
       <p class="kicker">Artist &middot; {{ page.where }}</p>
       <h1 class="page-title">{{ page.title }}</h1>
@@ -32,3 +33,12 @@ layout: default
         {% for r in releases %}{% include release-card.html release=r hide_artist=true %}{% endfor %}
       </ul>
     </section>
+
+    {% if lists.size > 0 %}
+    <section class="block">
+      <h2 class="label">03 &mdash; Playlists</h2>
+      <ul class="releases">
+        {% for p in lists %}{% include playlist-card.html playlist=p hide_artist=true %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}

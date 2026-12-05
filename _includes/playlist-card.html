@@ -1,0 +1,10 @@
+{% assign p = include.playlist %}{% assign a = site.artists | where: 'slug', p.artist | first %}
+<li class="release">
+  <a class="cover-link" href="{{ p.url }}">{% if p.cover %}<img class="cover" src="{{ p.cover }}" alt="{{ p.title }} cover art" loading="lazy">{% else %}<div class="cover cover-b cover-t" aria-hidden="true"><span>{{ p.title }}</span></div>{% endif %}</a>
+  <div class="meta">
+    <p class="cat">Playlist{% if p.year %} &middot; {{ p.year }}{% endif %}</p>
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    {% unless include.hide_artist %}<p class="artist">{% if a %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ p.band }}{% endif %}</p>{% endunless %}
+    <p>{{ p.tracks.size }} track{% if p.tracks.size != 1 %}s{% endif %}</p>
+  </div>
+</li>

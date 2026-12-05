@@ -449,3 +449,134 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
 .credits li span:last-child { max-width: 32ch; }
 .artist-aside { align-self: start; }
 .artist-aside .facts { align-self: auto; }
+
+/* ---------- playlists ---------- */
+
+.deck { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+.now { display: flex; align-items: center; gap: 18px; }
+.play {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--hot);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.play:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.play svg { width: 28px; height: 28px; fill: currentColor; }
+.play .i-pause, .is-playing .play .i-play { display: none; }
+.is-playing .play .i-pause { display: block; }
+.now-text { min-width: 0; }
+.now-label {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hot);
+}
+.now-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.seek {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.seek::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.seek::-moz-range-track { height: 2px; background: var(--ink); }
+.seek::-moz-range-progress { height: 4px; background: var(--hot); }
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--hot);
+}
+.seek::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 0; background: var(--hot); }
+.seek:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+
+.skip { display: flex; gap: 10px; }
+.skip button {
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.skip button:hover { background: var(--ink); color: var(--paper); }
+
+.pl-tracks {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+.pl-tracks button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.15s, color 0.15s;
+}
+.pl-tracks button:hover { color: var(--hot); padding-left: 8px; }
+.pl-tracks .n { font-family: var(--mono); font-size: 13px; color: var(--hot); }
+.pl-tracks .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pl-tracks .name { font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; overflow-wrap: anywhere; }
+.pl-tracks .note { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.pl-tracks .time { margin-left: auto; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.pl-tracks .playing button { color: var(--hot); }
+.pl-tracks .n { flex: none; min-width: 2ch; }
+.pl-tracks .playing .n { font-size: 0; }
+.pl-tracks .playing .n::before { content: "\25B6"; font-size: 13px; }
+
+/* A title-only placeholder cover is just decoration; skip it on phones. */
+@media (max-width: 859px) {
+  .release-main > .cover-t { display: none; }
+}
+
+.pl-photo { margin: 0; }
+.pl-photo figcaption { margin: -12px 0 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .play, .pl-tracks button { transition: none; }
+}
