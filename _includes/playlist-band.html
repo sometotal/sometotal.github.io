@@ -1,0 +1,4 @@
+{% comment %}Sets `band` (the band's /playlists/<band>/ page) for playlist `include.playlist`.
+A playlist's band is its folder: _playlists/<band>/<name>.md.{% endcomment %}
+{% assign bslug = include.playlist.relative_path | split: '/' %}{% assign bslug = bslug[1] %}
+{% assign band = site.pages | where: 'band', bslug | first %}

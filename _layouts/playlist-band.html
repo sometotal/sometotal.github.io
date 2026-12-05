@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% comment %}A band's playlist page, /playlists/<band>/: every playlist in _playlists/<band>/.
+Hidden like /playlists/ itself: nothing on the public site links here.{% endcomment %}
+{% assign lists = '' | split: '' %}{% assign prefix = '_playlists/' | append: page.band | append: '/' %}
+{% for p in site.playlists %}{% if p.relative_path contains prefix %}{% assign lists = lists | push: p %}{% endif %}{% endfor %}
+{% assign lists = lists | sort: 'title' %}
+{% if page.artist %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% endif %}
+    <section class="page-head">
+      <p class="kicker"><a href="/playlists/">Playlists</a></p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if a %}<p class="page-sub"><a href="{{ a.url }}">Artist page &rarr;</a></p>{% endif %}
+    </section>
+
+    {% assign about = content | strip %}{% if about != '' %}
+    <section class="block">
+      <div class="prose">{{ content }}</div>
+    </section>
+    {% endif %}
+
+    <section class="block">
+      <ul class="releases">
+        {% for p in lists %}{% include playlist-card.html playlist=p hide_artist=true %}{% endfor %}
+      </ul>
+    </section>

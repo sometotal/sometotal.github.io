@@ -10,8 +10,8 @@
 // Options:
 //   --slug basement-tapes      page address, /playlists/<band>/<slug>/ (default: folder name)
 //   --title "Basement Tapes"   (default: from the folder name)
-//   --artist least-best-beast  an artist with a page in _artists/
-//   --band "Old Band Name"     or just a band name, for bands without a page
+//   --artist least-best-beast  the band's short name, used for its folder and page
+//   --band "Old Band Name"     or give the band's full name (short name made from it)
 //   --year 2017
 //   --audio <folder or URL>    where the audio lives (default: <band>/<slug>/ under
 //                              audio_base in _config.yml)
@@ -104,9 +104,6 @@ if (!writePage && !args.upload) {
   console.error(`${path.relative(process.cwd(), out)} already exists. Pick another --slug, or add --force to replace it.`);
   process.exit(1);
 }
-if (args.artist && !fs.existsSync(path.join(ROOT, '_artists', `${args.artist}.md`))) {
-  console.warn(`Note: there's no _artists/${args.artist}.md yet, so the artist name won't show until there is.`);
-}
 
 const files = fs.readdirSync(dir).filter((f) => !/^[._]/.test(f)).sort(byName);
 const audioFiles = files.filter((f) => AUDIO.test(f));
@@ -118,6 +115,27 @@ const audio = args.audio || (group ? `${group}/${slug}/` : `${slug}/`);
 
 if (writePage) writeDraft();
 else console.log(`${path.relative(process.cwd(), out)} already exists; leaving it as is.`);
+if (group) ensureBandPage();
+
+// Each band gets a page listing its playlists: playlists/<band>/index.html.
+function ensureBandPage() {
+  const file = path.join(ROOT, 'playlists', group, 'index.html');
+  if (fs.existsSync(file)) return;
+  let name = args.band;
+  const artistFile = args.artist && path.join(ROOT, '_artists', `${args.artist}.md`);
+  const isLabelArtist = artistFile && fs.existsSync(artistFile);
+  if (!name && isLabelArtist) {
+    const m = fs.readFileSync(artistFile, 'utf8').match(/^title:\s*"?(.+?)"?\s*$/m);
+    if (m) name = m[1];
+  }
+  name = name || titleCase(group);
+  const lines = ['---', 'layout: playlist-band', `title: ${q(name)}`, `band: ${group}`];
+  if (isLabelArtist) lines.push(`artist: ${args.artist}   # links to the label's artist page`);
+  lines.push('---', '');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, lines.join('\n'));
+  console.log(`Wrote ${path.relative(process.cwd(), file)} (the band's playlist page).`);
+}
 
 function writeDraft() {
   // Cover art: cover.jpg / folder.jpg / front.png in the folder gets copied in.

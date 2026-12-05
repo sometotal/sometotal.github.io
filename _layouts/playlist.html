@@ -1,13 +1,12 @@
 ---
 layout: default
 ---
-{% assign a = site.artists | where: 'slug', page.artist | first %}
-{% assign band = a.title | default: page.band %}
+{% include playlist-band.html playlist=page %}
 {% if page.audio contains '://' %}{% assign base = page.audio %}{% else %}{% assign base = site.audio_base | append: page.audio %}{% endif %}
     <section class="page-head">
       <p class="kicker">Playlist{% if page.year %} &middot; {{ page.year }}{% endif %}{% if page.listed != true %} &middot; Unlisted{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>
-      {% if band %}<p class="page-sub">{% if a %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ band }}{% endif %}</p>{% endif %}
+      {% if band %}<p class="page-sub"><a href="{{ band.url }}">{{ band.title }}</a></p>{% elsif page.band %}<p class="page-sub">{{ page.band }}</p>{% endif %}
     </section>
 
     <section class="block">
@@ -18,7 +17,7 @@ layout: default
         <div class="cover cover-b cover-t" aria-hidden="true"><span>{{ page.title }}</span></div>
         {% endif %}
 
-        <div class="deck" data-album="{{ page.title | escape }}" data-artist="{{ band | escape }}" data-artwork="{% if page.cover %}{% unless page.cover contains '://' %}{{ site.url }}{% endunless %}{{ page.cover }}{% endif %}">
+        <div class="deck" data-album="{{ page.title | escape }}" data-artist="{{ band.title | default: page.band | escape }}" data-artwork="{% if page.cover %}{% unless page.cover contains '://' %}{{ site.url }}{% endunless %}{{ page.cover }}{% endif %}">
           <audio preload="none" controlslist="nodownload"></audio>
           <div class="now">
             <button class="play" type="button" aria-label="Play">

@@ -15,34 +15,35 @@ Copy an existing file and edit the front matter to add a new one. Preview locall
 
 ## Playlists
 
-Playlists live in `_playlists/<band>/<slug>.md` and get a page at
-`/playlists/<band>/<slug>/` (for example `_playlists/joe-sepi/system-and-station-in-town.md`).
-The top of the file holds the title, band, year, cover art, an optional photo,
-credits and the track list; anything below the second `---` is the
-description. Audio isn't stored here: `audio:` says where the files are,
-either a folder under `audio_base` (set in `_config.yml`, the R2 bucket) or a
-full https:// address.
+Playlists are a hidden corner of the site: nothing on the public pages links
+to them and search engines are asked to skip them, so only people who know the
+address find them.
 
-To start one from a folder of audio on your computer:
+- `/playlists/` lists every playlist, grouped by band.
+- `/playlists/<band>/` is a band's page: all of its playlists. It comes from
+  `playlists/<band>/index.html` (`title:` is the band's name; `artist:` links
+  to its label page in `_artists/`, for label bands). Anything written below
+  the front matter shows at the top of the page.
+- `/playlists/<band>/<name>/` is one playlist, from `_playlists/<band>/<name>.md`.
+  The top of that file holds the title, year, cover art, an optional photo,
+  credits and the track list; anything below the second `---` is the
+  description. Audio isn't stored here: `audio:` says where the files are,
+  either a folder under `audio_base` (set in `_config.yml`, the R2 bucket) or
+  a full https:// address.
 
-    node scripts/new-playlist.js ~/Music/basement-tapes --artist least-best-beast --year 2017
+`/artists/` is only for label artists (the roster). A label artist's page also
+shows any of its playlists marked `listed: true`.
 
-That writes `_playlists/least-best-beast/basement-tapes.md` with every track listed (titles and
-lengths read from the files; lengths need ffmpeg installed). Add `--upload`
-to also copy the audio to R2. Then fill in the description, photo and credits.
+To start a playlist from a folder of audio on your computer:
 
-- `/playlists/` lists every playlist, but it's hidden: nothing on the site
-  links to it and search engines are asked to skip it, so only people who
-  know the address find it.
-- `listed: true` also shows a playlist on its artist's page. Anything else
-  (new ones start as `listed: false`) appears only on the hidden `/playlists/`
-  page and is marked "Unlisted"; search engines are asked to skip it. Note this repo is public on GitHub, so the
-  playlist files themselves can be found there.
-- For a band without an artist page, use `band: "Band Name"` instead of `artist:`.
-- Old bands and solo stuff that aren't "on the label" can still get an artist
-  page (bio, photo, members, all their playlists in one place) without joining
-  the roster: add `roster: false` to the artist file. They're left out of the
-  homepage's Artists list and count, and their page says "From the archive".
+    node scripts/new-playlist.js ~/Music/basement-tapes --band "Old Band Name" --year 2017
+
+That writes `_playlists/old-band-name/basement-tapes.md` with every track
+listed (titles and lengths read from the files; lengths need ffmpeg
+installed), and the band's page if it doesn't exist yet. For a label band use
+`--artist least-best-beast` instead of `--band`. Add `--upload` to also copy
+the audio to R2. Then fill in the description, photo and credits.
+
 - Each track can have a `note:` and a `year:`, shown under its title.
 - Put images in `images/playlists/`. `cover:` is the square art next to the
   player; `photo:` (with `photo_caption:`) sits beside the description.
