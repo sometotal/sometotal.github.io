@@ -7,7 +7,7 @@
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ desc | escape }}">
 <meta name="author" content="Joe Sepi">
-{% if page.collection == 'playlists' and page.listed != true %}<meta name="robots" content="noindex">{% endif %}
+{% if page.noindex or page.collection == 'playlists' and page.listed != true %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:title" content="{{ t | strip | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:image" content="{{ img }}">
