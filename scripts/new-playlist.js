@@ -3,22 +3,22 @@
 //
 //   node scripts/new-playlist.js ~/Music/basement-tapes --artist least-best-beast
 //
-// Writes _playlists/<slug>.md with every track listed (title and length read
+// Writes _playlists/<band>/<slug>.md with every track listed (title and length read
 // from the files), starting as unlisted. Open it afterwards to add the
 // description, year, photo and credits, and to tidy track titles.
 //
 // Options:
-//   --slug basement-tapes      page address, /playlists/<slug>/ (default: folder name)
+//   --slug basement-tapes      page address, /playlists/<band>/<slug>/ (default: folder name)
 //   --title "Basement Tapes"   (default: from the folder name)
 //   --artist least-best-beast  an artist with a page in _artists/
 //   --band "Old Band Name"     or just a band name, for bands without a page
 //   --year 2017
-//   --audio <folder or URL>    where the audio lives (default: <slug>/ under
+//   --audio <folder or URL>    where the audio lives (default: <band>/<slug>/ under
 //                              audio_base in _config.yml)
 //   --upload                   also upload the audio to the R2 bucket with
 //                              wrangler (needs `npx wrangler login` once)
 //   --bucket sometotal-audio   R2 bucket name for --upload
-//   --force                    overwrite an existing _playlists/<slug>.md
+//   --force                    overwrite an existing playlist file
 //
 // Track lengths need ffprobe (comes with ffmpeg: `brew install ffmpeg`).
 // Without it the lengths are left blank and the player fills them in.
@@ -94,7 +94,9 @@ if (!dir || !fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
 
 const folder = path.basename(dir);
 const slug = args.slug || slugify(folder);
-const out = path.join(ROOT, '_playlists', `${slug}.md`);
+// Pages are grouped by band: _playlists/<band>/<slug>.md -> /playlists/<band>/<slug>/
+const group = args.artist || (args.band ? slugify(args.band) : '');
+const out = path.join(ROOT, '_playlists', group, `${slug}.md`);
 // An existing page is left alone (so your edits are safe) unless --force.
 // With --upload, that means "just upload the audio for this page".
 const writePage = !fs.existsSync(out) || args.force;
@@ -112,7 +114,7 @@ if (!audioFiles.length) {
   console.error(`No audio files in ${dir}.`);
   process.exit(1);
 }
-const audio = args.audio || `${slug}/`;
+const audio = args.audio || (group ? `${group}/${slug}/` : `${slug}/`);
 
 if (writePage) writeDraft();
 else console.log(`${path.relative(process.cwd(), out)} already exists; leaving it as is.`);
