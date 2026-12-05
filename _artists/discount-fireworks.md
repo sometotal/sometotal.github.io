@@ -15,11 +15,8 @@ links:
   - { name: Instagram, url: "https://instagram.com/discountfireworksband" }
   - { name: YouTube, url: "https://youtube.com/playlist?list=PLEGYyM2ZF7-0" }
 ---
-Discount Fireworks is a trio built on the three players leaning on each other.
-Joe Sepi's post-punk and no wave guitar and raw, emotive vocals meet Jeff
-Maleri's soulful, blues-tinged bass and Ben Myers' inventive, driving drums.
-The songs shift time signatures and leave room for silence, and the result is
-rock that sounds familiar and new at once.
-
-Along the way they have shared stages with Mission of Burma, Modest Mouse and
-Deerhoof.
+Discount Fireworks is an exercise in auditory interdependence. Entrancing,
+blues-infused bass marries inventive and pounding drums that elevate and evolve
+heart-on-your-sleeve vocal melodies, punctuated by post-punk, no wave guitars.
+What emerges is a kind of humble, cerebral rock trio that effortlessly travels
+time signatures and invites negative space.
