@@ -9,13 +9,26 @@ collections:
   releases:
     output: true
     permalink: /releases/:name/
+  playlists:
+    output: true
+    permalink: /playlists/:name/
+
+# Where playlist audio lives: the Cloudflare R2 bucket's address (planned; not
+# live until sometotal.com's DNS is on Cloudflare). A playlist's `audio:`
+# folder is added to the end of this, unless it is already a full https://
+# address, which is how playlists point somewhere else in the meantime.
+audio_base: https://audio.sometotal.com/
 
 exclude:
   - README.md
   - CNAME
+  - scripts
+  - package.json
 
 defaults:
   - scope: { path: "", type: artists }
     values: { layout: artist }
   - scope: { path: "", type: releases }
     values: { layout: release }
+  - scope: { path: "", type: playlists }
+    values: { layout: playlist }

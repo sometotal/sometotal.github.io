@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{% assign a = site.artists | where: 'slug', page.artist | first %}
+{% assign band = a.title | default: page.band %}
+{% if page.audio contains '://' %}{% assign base = page.audio %}{% else %}{% assign base = site.audio_base | append: page.audio %}{% endif %}
+    <section class="page-head">
+      <p class="kicker">Playlist{% if page.year %} &middot; {{ page.year }}{% endif %}{% if page.listed == false %} &middot; Unlisted{% endif %}</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if band %}<p class="page-sub">{% if a %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ band }}{% endif %}</p>{% endif %}
+    </section>
+
+    <section class="block">
+      <div class="release-main">
+        {% if page.cover %}
+        <img class="cover" src="{{ page.cover }}" alt="{{ page.cover_alt | default: page.title | append: ' cover art' }}">
+        {% else %}
+        <div class="cover cover-b cover-t" aria-hidden="true"><span>{{ page.title }}</span></div>
+        {% endif %}
+
+        <div class="deck" data-album="{{ page.title | escape }}" data-artist="{{ band | escape }}" data-artwork="{% if page.cover %}{% unless page.cover contains '://' %}{{ site.url }}{% endunless %}{{ page.cover }}{% endif %}">
+          <audio preload="none" controlslist="nodownload"></audio>
+          <div class="now">
+            <button class="play" type="button" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now-text">
+              <p class="now-label">Track <span class="now-num">01</span> of {{ page.tracks.size | prepend: '0' | slice: -2, 2 }}</p>
+              <p class="now-title">{{ page.tracks.first.title }}</p>
+            </div>
+          </div>
+          <div class="bar">
+            <span class="pos">0:00</span>
+            <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <span class="dur">{{ page.tracks.first.time | default: '0:00' }}</span>
+          </div>
+          <div class="skip">
+            <button class="prev" type="button">&larr; Prev</button>
+            <button class="next" type="button">Next &rarr;</button>
+          </div>
+
+          <ol class="pl-tracks">
+            {% for t in page.tracks %}<li><button type="button" data-src="{{ base }}{{ t.file | uri_escape }}"><span class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="t"><span class="name">{{ t.title }}</span>{% if t.year or t.note %}<span class="note">{% if t.year %}{{ t.year }}{% if t.note %} &middot; {% endif %}{% endif %}{{ t.note }}</span>{% endif %}</span><span class="time">{{ t.time }}</span></button></li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    {% assign body = content | strip %}{% if body != '' or page.credits or page.photo %}
+    <section class="block">
+      <h2 class="label">Notes &amp; credits</h2>
+      <div class="about">
+        <div class="prose">{% if body != "" %}{{ content }}{% endif %}</div>
+        <aside class="artist-aside">
+          {% if page.photo %}<figure class="pl-photo"><img class="photo" src="{{ page.photo }}" alt="{{ page.photo_alt | default: page.title }}">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
+          {% if page.credits %}
+          <ul class="facts credits">
+            {% for c in page.credits %}<li><span>{{ c.role }}</span><span>{{ c.who }}</span></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </aside>
+      </div>
+    </section>
+    {% endif %}
+
+    <script src="/player.js" defer></script>
