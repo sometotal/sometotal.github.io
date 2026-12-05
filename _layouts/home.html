@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{% assign releases = site.releases | sort: 'cat' | reverse %}
+    <section class="hero">
+      <p class="kicker">Independent record label</p>
+      <h1 class="wordmark">
+        <span>Some</span>
+        <span>Total</span>
+      </h1>
+      <p class="tagline">
+        Post-punk and indie rock from CT and the Hudson Valley.
+      </p>
+      <a class="cta" href="#releases">See the catalog &darr;</a>
+    </section>
+
+    <section id="about" class="block">
+      <h2 class="label">01 &mdash; About</h2>
+      <div class="about">
+        <p class="lede">
+          Some Total is a small independent label blasting out records by
+          Discount Fireworks and Least Best Beast. More to come...
+        </p>
+        <ul class="facts">
+          <li><span>Artists</span><span>{{ site.artists.size }}</span></li>
+          <li><span>Releases</span><span>{{ site.releases.size }}</span></li>
+          <li><span>Format</span><span>Digital, vinyl</span></li>
+          <li><span>Catalog</span><span>{{ releases.last.cat }}&ndash;{{ releases.first.cat }}</span></li>
+          <li><span>Before that</span><span><a href="https://pvxrecords.com/">Pensamplivox Records &rarr;</a></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="artists" class="block">
+      <h2 class="label">02 &mdash; Artists</h2>
+      <ul class="roster">
+        {% assign artists = site.artists | sort: 'order' %}{% for a in artists %}<li><a href="{{ a.url }}"><span class="name">{{ a.title }}</span><span class="where">{{ a.where }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="releases" class="block">
+      <h2 class="label">03 &mdash; Releases</h2>
+      <ul class="releases">
+        {% for r in releases %}{% include release-card.html release=r %}{% endfor %}
+      </ul>
+    </section>
+
+    <section id="contact" class="block contact">
+      <h2 class="label">04 &mdash; Contact</h2>
+      <p class="say">Booking, press, licensing or just hello:</p>
+      <a class="email" href="mailto:hello@sometotal.com">hello@sometotal.com</a>
+    </section>
+

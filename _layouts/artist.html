@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% assign releases = site.releases | where: 'artist', page.slug | sort: 'cat' | reverse %}
+    <section class="page-head">
+      <p class="kicker">Artist &middot; {{ page.where }}</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+    </section>
+
+    <section class="block">
+      <h2 class="label">01 &mdash; About</h2>
+      <div class="about">
+        <div class="prose">
+          {{ content }}
+        </div>
+        <aside class="artist-aside">
+        {% if page.photo %}<img class="photo" src="{{ page.photo }}" alt="{{ page.photo_alt | default: page.title }}">{% endif %}
+        <ul class="facts">
+          <li><span>From</span><span>{{ page.where }}</span></li>
+          {% for m in page.members %}<li><span>{% if forloop.first %}Members{% endif %}</span><span>{{ m }}</span></li>
+          {% endfor %}
+          {% for l in page.links %}<li><span>{% if forloop.first %}Links{% endif %}</span><span><a href="{{ l.url }}">{{ l.name }} &rarr;</a></span></li>
+          {% endfor %}
+        </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="label">02 &mdash; Releases on Some Total</h2>
+      <ul class="releases">
+        {% for r in releases %}{% include release-card.html release=r hide_artist=true %}{% endfor %}
+      </ul>
+    </section>

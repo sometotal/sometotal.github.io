@@ -1,0 +1,21 @@
+title: Some Total
+description: Some Total is an independent record label. Artists, releases and contact.
+url: https://sometotal.com
+
+collections:
+  artists:
+    output: true
+    permalink: /artists/:name/
+  releases:
+    output: true
+    permalink: /releases/:name/
+
+exclude:
+  - README.md
+  - CNAME
+
+defaults:
+  - scope: { path: "", type: artists }
+    values: { layout: artist }
+  - scope: { path: "", type: releases }
+    values: { layout: release }

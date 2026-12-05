@@ -370,3 +370,82 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
   html { scroll-behavior: auto; }
   .cover, .cta { transition: none; }
 }
+
+/* ---------- artist & release pages ---------- */
+
+.meta h3 a, .meta .artist a { text-decoration: none; }
+.meta h3 a:hover, .meta .artist a:hover { color: var(--hot); }
+.cover-link { display: block; }
+
+.page-head {
+  padding: clamp(56px, 10vw, 140px) var(--gutter) clamp(32px, 5vw, 56px);
+  border-bottom: 2px solid var(--ink);
+}
+.page-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(48px, 11vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.page-sub {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 600;
+}
+.page-sub a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.page-sub a:hover { color: var(--hot); }
+
+.prose { max-width: 60ch; font-size: clamp(18px, 1.6vw, 21px); }
+.prose p:first-child { margin-top: 0; }
+.photo { width: 100%; height: auto; display: block; border: 2px solid var(--ink); margin-bottom: 24px; }
+
+.release-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .release-main { grid-template-columns: 1fr 1fr; }
+}
+.release-main .facts { align-self: start; }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 28px 0 0; }
+.buy .cta { margin-top: 0; }
+.buy .more { font-family: var(--mono); font-size: 14px; text-underline-offset: 3px; }
+.buy .more:hover { color: var(--hot); }
+.player { display: block; width: 100%; height: 120px; border: 0; margin-top: 28px; }
+
+.tracks {
+  list-style: none;
+  counter-reset: t;
+  margin: 0;
+  padding: 0;
+  max-width: 720px;
+  border-top: 2px solid var(--ink);
+}
+.tracks li {
+  counter-increment: t;
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+}
+.tracks li::before {
+  content: counter(t, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--hot);
+  padding-top: 0.35em;
+}
+.tracks li span:last-child { margin-left: auto; font-family: var(--mono); font-size: 14px; font-weight: 400; color: var(--muted); }
+
+.credits li span:first-child { white-space: nowrap; }
+.credits li span:last-child { max-width: 32ch; }
+.artist-aside { align-self: start; }
+.artist-aside .facts { align-self: auto; }
