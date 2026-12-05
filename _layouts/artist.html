@@ -8,6 +8,8 @@ layout: default
       <h1 class="page-title">{{ page.title }}</h1>
     </section>
 
+    {% assign about = content | strip %}
+    {% if about != '' or page.photo or page.where or page.members or page.links %}
     <section class="block">
       <h2 class="label">01 &mdash; About</h2>
       <div class="about">
@@ -26,6 +28,7 @@ layout: default
         </aside>
       </div>
     </section>
+    {% endif %}
 
     {% if releases.size > 0 %}
     <section class="block">

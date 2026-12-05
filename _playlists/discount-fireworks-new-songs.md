@@ -1,5 +1,5 @@
 ---
-title: "New Songs"
+title: "New Songs in Development"
 artist: discount-fireworks
 # year: 2017
 listed: false        # true = show it on the site; false = only people with the link
