@@ -2,7 +2,7 @@
 title: "System And Station In Town"
 artist: joe-sepi
 # year: 2017
-listed: false        # true = show it on the site; false = only people with the link
+listed: true
 # summary: "One line, used in link previews"
 # cover: /images/playlists/discount-fireworks-system-and-station-in-town.jpg
 # photo: /images/playlists/discount-fireworks-system-and-station-in-town-band.jpg
