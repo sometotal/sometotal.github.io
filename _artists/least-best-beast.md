@@ -22,4 +22,4 @@ downstairs.
 
 Their first album, *At Last*, was recorded at Studio G in Brooklyn. The second,
 *Unleast The Beast*, was made right there at Speakeasy Tattoo. Matt Labozza
-produced both.
+recorded and mixed both, and Carl Saff mastered them.
