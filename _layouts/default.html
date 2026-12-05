@@ -11,7 +11,7 @@
       <a href="/#about">About</a>
       <a href="/#artists">Artists</a>
       <a href="/#releases">Releases</a>
-      {% assign listed = site.playlists | where_exp: 'p', 'p.listed != false' %}{% if listed.size > 0 %}<a href="/playlists/">Playlists</a>{% endif %}
+      {% assign listed = site.playlists | where_exp: 'p', 'p.listed == true' %}{% if listed.size > 0 %}<a href="/playlists/">Playlists</a>{% endif %}
       <a href="/#contact">Contact</a>
     </nav>
   </header>
