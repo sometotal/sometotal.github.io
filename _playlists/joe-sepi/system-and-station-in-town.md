@@ -1,6 +1,5 @@
 ---
 title: "System And Station In Town"
-artist: joe-sepi
 # year: 2017
 listed: true
 # summary: "One line, used in link previews"

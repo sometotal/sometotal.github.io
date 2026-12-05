@@ -1,6 +1,5 @@
 ---
 title: "LP1 (WIP)"
-artist: drifting-north
 # year: 2017
 listed: false        # true = show it on the site; false = only people with the link
 # summary: "One line, used in link previews"

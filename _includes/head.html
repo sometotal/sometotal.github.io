@@ -1,13 +1,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'releases' or page.collection == 'playlists' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
+{% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'playlists' %}{% include playlist-band.html playlist=page %}{% assign by = band.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'releases' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
 {% assign desc = page.summary | default: site.description %}
 {% assign img = page.cover | default: page.photo | default: '/images/some-total-400sq.jpg' %}
 {% unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ desc | escape }}">
 <meta name="author" content="Joe Sepi">
-{% if page.noindex or page.collection == 'playlists' and page.listed != true %}<meta name="robots" content="noindex">{% endif %}
+{% if page.noindex or page.layout == 'playlist-band' or page.collection == 'playlists' and page.listed != true %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:title" content="{{ t | strip | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:image" content="{{ img }}">
