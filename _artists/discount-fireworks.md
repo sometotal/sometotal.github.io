@@ -20,3 +20,7 @@ blues-infused bass marries inventive and pounding drums that elevate and evolve
 heart-on-your-sleeve vocal melodies, punctuated by post-punk, no wave guitars.
 What emerges is a kind of humble, cerebral rock trio that effortlessly travels
 time signatures and invites negative space.
+
+Members have shared bills with Mission of Burma, Modest Mouse, Deerhoof, Built
+to Spill, Richard Lloyd, Grant Hart, The Thermals, Pile, Speedy Ortiz, SAVAK
+and more...
