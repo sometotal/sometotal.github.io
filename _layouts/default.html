@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+
+  <header class="top">
+    <a class="mark" href="/#top">Some Total</a>
+    <nav>
+      <a href="/#about">About</a>
+      <a href="/#artists">Artists</a>
+      <a href="/#releases">Releases</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+{{ content }}
+  </main>
+
+  <footer class="foot">
+    <span>&copy; <span id="year">2026</span> Some Total Records</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

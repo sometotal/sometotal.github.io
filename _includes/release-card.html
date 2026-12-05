@@ -1,0 +1,14 @@
+{% assign r = include.release %}{% assign a = site.artists | where: 'slug', r.artist | first %}
+<li class="release">
+  <a class="cover-link" href="{{ r.url }}"><img class="cover" src="{{ r.cover }}" alt="{{ r.title }} cover art" loading="lazy"></a>
+  <div class="meta">
+    <p class="cat">{{ r.cat }}{% if r.status %} &middot; {{ r.status }}{% endif %}</p>
+    <h3><a href="{{ r.url }}">{{ r.title }}</a></h3>
+    {% unless include.hide_artist %}<p class="artist"><a href="{{ a.url }}">{{ a.title }}</a></p>{% endunless %}
+    <p>{{ r.type }} &middot; {{ r.date | date: '%Y' }}{% if r.edition %} &middot; {{ r.edition }}{% endif %}</p>
+    <p class="links">
+      <a href="{{ r.url }}">Details</a>
+      <a href="{{ r.bandcamp }}">Bandcamp</a>
+    </p>
+  </div>
+</li>

@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{% assign a = site.artists | where: 'slug', page.artist | first %}
+{% assign others = site.releases | where: 'artist', page.artist | sort: 'cat' | reverse %}
+    <section class="page-head">
+      <p class="kicker">{{ page.cat }}{% if page.status %} &middot; {{ page.status }}{% endif %}</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      <p class="page-sub"><a href="{{ a.url }}">{{ a.title }}</a></p>
+    </section>
+
+    <section class="block">
+      <div class="release-main">
+        <img class="cover" src="{{ page.cover }}" alt="{{ page.title }} cover art">
+        <div>
+          <ul class="facts">
+            <li><span>Catalog</span><span>{{ page.cat }}</span></li>
+            <li><span>Artist</span><span><a href="{{ a.url }}">{{ a.title }}</a></span></li>
+            <li><span>Format</span><span>{{ page.type }}{% if page.edition %} &middot; {{ page.edition }}{% endif %}</span></li>
+            <li><span>Released</span><span>{% if page.date_exact == false %}{{ page.date | date: '%Y' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}</span></li>
+          </ul>
+          <p class="buy">
+            <a class="cta" href="{{ page.bandcamp }}">Listen &amp; buy on Bandcamp</a>
+            {% if page.more %}<a class="more" href="{{ page.more }}">More about this record &rarr;</a>{% endif %}
+          </p>
+          {% if page.bandcamp_embed %}
+          <iframe class="player" title="{{ page.title }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=f1efe9/linkcol=ff4a1c/tracklist=false/artwork=none/transparent=true/" seamless loading="lazy"></iframe>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% if page.tracks %}
+    <section class="block">
+      <h2 class="label">Tracklist</h2>
+      <ol class="tracks">
+        {% for t in page.tracks %}<li><span>{{ t.title }}</span><span>{{ t.time }}</span></li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% assign body = content | strip %}{% if body != '' or page.credits %}
+    <section class="block">
+      <h2 class="label">Notes &amp; credits</h2>
+      <div class="about">
+        {% if body != "" %}<div class="prose">{{ content }}</div>{% endif %}
+        {% if page.credits %}
+        <ul class="facts credits">
+          {% for c in page.credits %}<li><span>{{ c.role }}</span><span>{{ c.who }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if others.size > 1 %}
+    <section class="block">
+      <h2 class="label">More from {{ a.title }}</h2>
+      <ul class="releases">
+        {% for r in others %}{% if r.url != page.url %}{% include release-card.html release=r hide_artist=true %}{% endif %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
