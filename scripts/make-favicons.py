@@ -7,7 +7,7 @@ Usage: python3 scripts/make-favicons.py [style]
          on black), orange, paper or black
 
 Writes favicon.ico and favicon-32.png (browser tabs) and apple-touch-icon.png,
-icon-192.png and icon-512.png (phones, iMessage) to the repo root.
+icon-192.png and icon-512.png (phones, iMessage; "SOME TOTAL" in the plain style) to the repo root.
 Needs Pillow and numpy (pip install pillow numpy).
 """
 import os
@@ -98,6 +98,26 @@ def plain(size):
     return img.resize((size, size), Image.LANCZOS)
 
 
+def wordmark(size):
+    """Phone icon: "SOME / TOTAL" in orange on black, same type as the plain ST."""
+    from PIL import ImageDraw, ImageFont
+    w = 1024
+    img = Image.new("RGB", (w, w), "#111111")
+    d = ImageDraw.Draw(img)
+    path = next(f for f in ("/Library/Fonts/Arial Black.ttf", "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+                            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(f))
+    # Size the type so TOTAL (the wider word) fills 78% of the width.
+    font = ImageFont.truetype(path, 100)
+    font = ImageFont.truetype(path, int(100 * w * 0.78 / d.textlength("TOTAL", font=font)))
+    asc = font.getbbox("SOME")[3] - font.getbbox("SOME")[1]
+    gap = asc * 0.28
+    top = (w - (2 * asc + gap)) / 2
+    d.text((w / 2, top + asc), "SOME", font=font, fill="#ff4a1c", anchor="ms")
+    d.text((w / 2, top + 2 * asc + gap), "TOTAL", font=font, fill="#ff4a1c", anchor="ms")
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def main():
     style = sys.argv[1] if len(sys.argv) > 1 else "plain"
     mask = letters()
@@ -108,9 +128,10 @@ def main():
         small = lambda size: tile(mask, size, bg, fg)
     small(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     small(32).save(os.path.join(ROOT, "favicon-32.png"))
-    small(180).save(os.path.join(ROOT, "apple-touch-icon.png"))
-    small(192).save(os.path.join(ROOT, "icon-192.png"))
-    small(512).save(os.path.join(ROOT, "icon-512.png"))
+    big = wordmark if style == "plain" else small
+    big(180).save(os.path.join(ROOT, "apple-touch-icon.png"))
+    big(192).save(os.path.join(ROOT, "icon-192.png"))
+    big(512).save(os.path.join(ROOT, "icon-512.png"))
     print(f"Made the {style} icons.")
 
 
