@@ -2,7 +2,9 @@
 """Make the site icons from the "S" and "T" of the Some Total logo.
 
 Usage: python3 scripts/make-favicons.py [style]
-  style: ember (default; orange on black), orange, paper or black
+  style: plain (default; the original typed "ST", orange on black, matching
+         the inline SVG in _includes/head.html), ember (the logo's ST, orange
+         on black), orange, paper or black
 
 Writes favicon.ico and favicon-32.png (browser tabs) in that style, then
 apple-touch-icon.png, icon-192.png and icon-512.png (phones, iMessage) as the
@@ -88,12 +90,31 @@ def tile(mask, size, bg, fg, pad=0.12):
     return paste_center(img, m, fg).resize((size, size), Image.LANCZOS)
 
 
+def plain(size):
+    """The original icon: bold "ST" in orange on black (see the SVG in head.html)."""
+    from PIL import ImageDraw, ImageFont
+    w = 512
+    img = Image.new("RGB", (w, w), "#111111")
+    font = None
+    for f in ("/Library/Fonts/Arial Black.ttf", "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+              "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(f):
+            font = ImageFont.truetype(f, w * 18 // 32)
+            break
+    ImageDraw.Draw(img).text((w // 2, w * 23 // 32), "ST", font=font, fill="#ff4a1c", anchor="ms")
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def main():
-    style = sys.argv[1] if len(sys.argv) > 1 else "ember"
-    bg, fg = STYLES[style]
+    style = sys.argv[1] if len(sys.argv) > 1 else "plain"
     mask = letters()
-    tile(mask, 256, bg, fg).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-    tile(mask, 32, bg, fg).save(os.path.join(ROOT, "favicon-32.png"))
+    if style == "plain":
+        small = plain
+    else:
+        bg, fg = STYLES[style]
+        small = lambda size: tile(mask, size, bg, fg)
+    small(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    small(32).save(os.path.join(ROOT, "favicon-32.png"))
     tile(mask, 180, "static", "#111111").save(os.path.join(ROOT, "apple-touch-icon.png"))
     tile(mask, 192, "static", "#111111").save(os.path.join(ROOT, "icon-192.png"))
     tile(mask, 512, "static", "#111111").save(os.path.join(ROOT, "icon-512.png"))
