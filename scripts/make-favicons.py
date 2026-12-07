@@ -6,10 +6,9 @@ Usage: python3 scripts/make-favicons.py [style]
          the inline SVG in _includes/head.html), ember (the logo's ST, orange
          on black), orange, paper or black
 
-Writes favicon.ico and favicon-32.png (browser tabs) in that style, then
-apple-touch-icon.png, icon-192.png and icon-512.png (phones, iMessage) as the
-ST on TV static, and images/some-total-share.jpg, the full logo on TV static
-used for link previews. Needs Pillow and numpy (pip install pillow numpy).
+Writes favicon.ico and favicon-32.png (browser tabs) and apple-touch-icon.png,
+icon-192.png and icon-512.png (phones, iMessage) to the repo root.
+Needs Pillow and numpy (pip install pillow numpy).
 """
 import os
 import sys
@@ -56,12 +55,6 @@ def sharpen_up(m, width):
 def paste_center(bg, mask, color="#111111"):
     bg.paste(Image.new("RGB", mask.size, color), ((bg.width - mask.width) // 2, (bg.height - mask.height) // 2), mask)
     return bg
-
-
-def share_image(w=1200, h=630):
-    m = ink_mask()
-    m = m.crop(m.point(lambda v: 255 if v > 60 else 0).getbbox())
-    return paste_center(static(w, h), sharpen_up(m, int(w * 0.62)))
 
 
 def letters():
@@ -115,10 +108,9 @@ def main():
         small = lambda size: tile(mask, size, bg, fg)
     small(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     small(32).save(os.path.join(ROOT, "favicon-32.png"))
-    tile(mask, 180, "static", "#111111").save(os.path.join(ROOT, "apple-touch-icon.png"))
-    tile(mask, 192, "static", "#111111").save(os.path.join(ROOT, "icon-192.png"))
-    tile(mask, 512, "static", "#111111").save(os.path.join(ROOT, "icon-512.png"))
-    share_image().save(os.path.join(ROOT, "images", "some-total-share.jpg"), quality=85)
+    small(180).save(os.path.join(ROOT, "apple-touch-icon.png"))
+    small(192).save(os.path.join(ROOT, "icon-192.png"))
+    small(512).save(os.path.join(ROOT, "icon-512.png"))
     print(f"Made the {style} icons.")
 
 

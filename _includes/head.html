@@ -4,7 +4,7 @@
 {% assign desc = page.summary | default: site.description %}
 {% comment %}Link-preview image: the page's own cover or photo, else (playlists) its artist's photo, else the logo.{% endcomment %}
 {% assign a = site.artists | where: 'slug', page.artist | first %}
-{% assign img = page.cover | default: page.photo | default: a.photo | default: '/images/some-total-share.jpg' %}
+{% assign img = page.cover | default: page.photo | default: a.photo | default: '/images/some-total-400sq.jpg' %}
 {% unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ desc | escape }}">
