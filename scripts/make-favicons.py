@@ -8,7 +8,8 @@ Usage: python3 scripts/make-favicons.py [style]
 
 Writes favicon.ico and favicon-32.png (browser tabs) and apple-touch-icon.png,
 icon-192.png and icon-512.png (phones, iMessage; "SOME TOTAL" in the plain style) to the repo root, and
-images/some-total-share.png, the default link-preview image.
+images/some-total-share.png, the default link-preview image (the phone
+icon at 1200px).
 Needs Pillow and numpy (pip install pillow numpy).
 """
 import os
@@ -96,26 +97,6 @@ def plain(size):
     return img.resize((size, size), Image.LANCZOS)
 
 
-def wordmark(size, height=None):
-    """ "SOME / TOTAL" in orange on black: the phone icon (square) and, wider,
-    the default link-preview image."""
-    from PIL import ImageDraw, ImageFont
-    w = 1024
-    h = round(w * height / size) if height else w
-    img = Image.new("RGB", (w, h), "#111111")
-    d = ImageDraw.Draw(img)
-    path = FONT
-    # Size the type so TOTAL (the wider word) fills 78% of the width.
-    font = ImageFont.truetype(path, 100)
-    font = ImageFont.truetype(path, int(100 * min(w * 0.8, h * 1.0) / d.textlength("TOTAL", font=font)))
-    asc = font.getbbox("SOME")[3] - font.getbbox("SOME")[1]
-    gap = asc * 0.22
-    top = (h - (2 * asc + gap)) / 2
-    d.text((w / 2, top + asc), "SOME", font=font, fill="#ff4a1c", anchor="ms")
-    d.text((w / 2, top + 2 * asc + gap), "TOTAL", font=font, fill="#ff4a1c", anchor="ms")
-    return img.resize((size, height or size), Image.LANCZOS)
-
-
 def stacked(size, margin=0.08, gap=0.05, stretch=1.2, bold=0.012):
     """Phone icon: SOME over TOTAL, justified. Both words are the same height
     and width: SOME, the shorter word, is stretched wider to match TOTAL.
@@ -159,7 +140,7 @@ def main():
     big(180).save(os.path.join(ROOT, "apple-touch-icon.png"))
     big(192).save(os.path.join(ROOT, "icon-192.png"))
     big(512).save(os.path.join(ROOT, "icon-512.png"))
-    wordmark(1200, 630).save(os.path.join(ROOT, "images", "some-total-share.png"))
+    stacked(1200).save(os.path.join(ROOT, "images", "some-total-share.png"))
     print(f"Made the {style} icons.")
 
 
