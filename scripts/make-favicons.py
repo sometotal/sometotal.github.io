@@ -4,12 +4,15 @@
 Usage: python3 scripts/make-favicons.py [style]
   style: ember (default; orange on black), orange, paper or black
 
-Writes favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192.png and
-icon-512.png to the repo root. Needs Pillow (pip install pillow).
+Writes favicon.ico and favicon-32.png (browser tabs) in that style, then
+apple-touch-icon.png, icon-192.png and icon-512.png (phones, iMessage) as the
+ST on TV static, and images/some-total-share.jpg, the full logo on TV static
+used for link previews. Needs Pillow and numpy (pip install pillow numpy).
 """
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
 STYLES = {  # background, letters
@@ -26,11 +29,42 @@ S_BOX = (46, 104, 117, 197)
 T_BOX = (26, 197, 106, 297)
 
 
-def letters():
-    """The S and T side by side, as a mask (white = ink), at 1024px wide."""
+def static(w, h, grain=2, lo=110, hi=245, seed=7):
+    """Grey TV static: random grain, smeared a little sideways, with row flicker."""
+    rng = np.random.default_rng(seed)
+    n = rng.random((h // grain + 1, w // grain + 1))
+    n = 0.6 * n + 0.4 * np.roll(n, 1, axis=1)
+    n = np.clip(n + rng.normal(0, 0.08, (n.shape[0], 1)), 0, 1)
+    return Image.fromarray((lo + (hi - lo) * n).astype("uint8"), "L").resize((w, h), Image.NEAREST).convert("RGB")
+
+
+def ink_mask():
     src = Image.open(LOGO).convert("L")
     # Drop the cloud texture: dark ink stays, light grey goes to white.
-    ink = ImageOps.invert(src.point(lambda v: 0 if v < 40 else 255 if v > 150 else int((v - 40) * 255 / 110)))
+    return ImageOps.invert(src.point(lambda v: 0 if v < 40 else 255 if v > 150 else int((v - 40) * 255 / 110)))
+
+
+def sharpen_up(m, width):
+    """Upscale a mask, then re-sharpen the edges the logo's 400px size leaves soft."""
+    sc = width / m.width
+    m = m.resize((width, round(m.height * sc)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(max(1, sc * 0.7)))
+    return m.point(lambda v: max(0, min(255, (v - 128) * 6 + 128)))
+
+
+def paste_center(bg, mask, color="#111111"):
+    bg.paste(Image.new("RGB", mask.size, color), ((bg.width - mask.width) // 2, (bg.height - mask.height) // 2), mask)
+    return bg
+
+
+def share_image(w=1200, h=630):
+    m = ink_mask()
+    m = m.crop(m.point(lambda v: 255 if v > 60 else 0).getbbox())
+    return paste_center(static(w, h), sharpen_up(m, int(w * 0.62)))
+
+
+def letters():
+    """The S and T side by side, as a mask (white = ink), at 1024px wide."""
+    ink = ink_mask()
 
     def glyph(box):
         g = ink.crop(box)
@@ -41,20 +75,17 @@ def letters():
     m = Image.new("L", (s.width + gap + t.width, h), 0)
     m.paste(s, (0, (h - s.height) // 2))
     m.paste(t, (s.width + gap, (h - t.height) // 2))
-    # Upscale, then re-sharpen the edges the logo's 400px size leaves soft.
-    scale = 1024 / m.width
-    m = m.resize((1024, round(m.height * scale)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
-    return m.point(lambda v: max(0, min(255, (v - 128) * 6 + 128)))
+    return sharpen_up(m, 1024)
 
 
 def tile(mask, size, bg, fg, pad=0.12):
-    w = 2048
+    """bg "static" means TV static (grain sized for a phone icon)."""
+    w = 1024
     inner = int(w * (1 - 2 * pad))
     sc = inner / max(mask.size)
     m = mask.resize((round(mask.width * sc), round(mask.height * sc)), Image.LANCZOS)
-    img = Image.new("RGB", (w, w), bg)
-    img.paste(Image.new("RGB", m.size, fg), ((w - m.width) // 2, (w - m.height) // 2), m)
-    return img.resize((size, size), Image.LANCZOS)
+    img = static(w, w, grain=6) if bg == "static" else Image.new("RGB", (w, w), bg)
+    return paste_center(img, m, fg).resize((size, size), Image.LANCZOS)
 
 
 def main():
@@ -63,9 +94,10 @@ def main():
     mask = letters()
     tile(mask, 256, bg, fg).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     tile(mask, 32, bg, fg).save(os.path.join(ROOT, "favicon-32.png"))
-    tile(mask, 180, bg, fg).save(os.path.join(ROOT, "apple-touch-icon.png"))
-    tile(mask, 192, bg, fg).save(os.path.join(ROOT, "icon-192.png"))
-    tile(mask, 512, bg, fg).save(os.path.join(ROOT, "icon-512.png"))
+    tile(mask, 180, "static", "#111111").save(os.path.join(ROOT, "apple-touch-icon.png"))
+    tile(mask, 192, "static", "#111111").save(os.path.join(ROOT, "icon-192.png"))
+    tile(mask, 512, "static", "#111111").save(os.path.join(ROOT, "icon-512.png"))
+    share_image().save(os.path.join(ROOT, "images", "some-total-share.jpg"), quality=85)
     print(f"Made the {style} icons.")
 
 
