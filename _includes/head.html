@@ -3,8 +3,8 @@
 {% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'playlists' %}{% include playlist-band.html playlist=page %}{% assign by = band.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'releases' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
 {% assign desc = page.summary | default: site.description %}
 {% comment %}Link-preview image: the page's own cover or photo, else (playlists) its artist's photo, else the logo.{% endcomment %}
-{% assign a = site.artists | where: 'slug', page.artist | first %}
-{% assign img = page.cover | default: page.photo | default: a.photo | default: '/images/some-total-share.png' %}
+{% assign artist_photo = nil %}{% if page.artist %}{% assign pa = site.artists | where: 'slug', page.artist | first %}{% assign artist_photo = pa.photo %}{% endif %}
+{% assign img = page.cover | default: page.photo | default: artist_photo | default: '/images/some-total-share.png' %}
 {% unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ desc | escape }}">
