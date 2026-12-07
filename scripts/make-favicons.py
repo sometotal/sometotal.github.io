@@ -2,8 +2,8 @@
 """Make the site icons from the "S" and "T" of the Some Total logo.
 
 Usage: python3 scripts/make-favicons.py [style]
-  style: plain (default; the original typed "ST", orange on black, matching
-         the inline SVG in _includes/head.html), ember (the logo's ST, orange
+  style: plain (default; "ST" and "SOME TOTAL" in extra-bold Archivo,
+         orange on black), ember (the logo's ST, orange
          on black), orange, paper or black
 
 Writes favicon.ico and favicon-32.png (browser tabs) and apple-touch-icon.png,
@@ -87,14 +87,23 @@ def tile(mask, size, bg, fg, pad=0.12):
     return paste_center(img, m, fg).resize((size, size), Image.LANCZOS)
 
 
-def plain(size):
-    """The original icon: bold "ST" in orange on black (see the SVG in head.html)."""
+def plain(size, margin=0.08, stretch=1.2, bold=0.012):
+    """Tab icon: "ST" drawn the same way as the SOME TOTAL phone icon (extra-bold
+    Archivo, a little taller than normal, orange on black), filling the square."""
     from PIL import ImageDraw, ImageFont
-    w = 512
+    px = 800
+    font = ImageFont.truetype(FONT, px)
+    bb = font.getbbox("ST")
+    m = Image.new("L", (bb[2] + 100, bb[3] + 100), 0)
+    ImageDraw.Draw(m).text((50, 50), "ST", font=font, fill=255)
+    m = m.filter(ImageFilter.MaxFilter(2 * round(px * bold) + 1))
+    m = m.crop(m.getbbox())
+    w = 1024
+    inner = w * (1 - 2 * margin)
+    sc = min(inner / m.width, inner / (m.height * stretch))
+    m = m.resize((round(m.width * sc), round(m.height * sc * stretch)), Image.LANCZOS)
     img = Image.new("RGB", (w, w), "#111111")
-    font = ImageFont.truetype(FONT, w * 18 // 32)
-    ImageDraw.Draw(img).text((w // 2, w * 23 // 32), "ST", font=font, fill="#ff4a1c", anchor="ms")
-    return img.resize((size, size), Image.LANCZOS)
+    return paste_center(img, m, "#ff4a1c").resize((size, size), Image.LANCZOS)
 
 
 def stacked(size, margin=0.08, gap=0.05, stretch=1.2, bold=0.012):
