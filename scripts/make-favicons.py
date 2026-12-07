@@ -116,7 +116,7 @@ def wordmark(size, height=None):
     return img.resize((size, height or size), Image.LANCZOS)
 
 
-def stacked(size, margin=0.06, gap=0.045):
+def stacked(size, margin=0.08, gap=0.05, stretch=1.2):
     """Phone icon: SOME and TOTAL each stretched to the full width and,
     together, the full height of the square. Poster-style, edge to edge."""
     from PIL import ImageDraw, ImageFont
@@ -131,7 +131,8 @@ def stacked(size, margin=0.06, gap=0.045):
     w = 1024
     inner, g = w * (1 - 2 * margin), w * gap
     words = [word("SOME"), word("TOTAL")]
-    k = (inner - g) / sum(x.height * inner / x.width for x in words)  # vertical stretch to fill
+    # Vertical stretch: None fills the square, otherwise a fixed factor (1 = none).
+    k = stretch or (inner - g) / sum(x.height * inner / x.width for x in words)
     words = [x.resize((round(inner), round(x.height * inner / x.width * k)), Image.LANCZOS) for x in words]
     img = Image.new("RGB", (w, w), "#111111")
     y = (w - sum(x.height for x in words) - g) / 2
