@@ -2,7 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'playlists' %}{% include playlist-band.html playlist=page %}{% assign by = band.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'releases' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
 {% assign desc = page.summary | default: site.description %}
-{% assign img = page.cover | default: page.photo | default: '/images/some-total-400sq.jpg' %}
+{% comment %}Link-preview image: the page's own cover or photo, else (playlists) its artist's photo, else the logo.{% endcomment %}
+{% assign a = site.artists | where: 'slug', page.artist | first %}
+{% assign img = page.cover | default: page.photo | default: a.photo | default: '/images/some-total-share.png' %}
 {% unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ desc | escape }}">
@@ -12,8 +14,14 @@
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:image" content="{{ img }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.collection == 'releases' %}music.album{% else %}website{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1efe9">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/><text x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='18' text-anchor='middle' fill='%23ff4a1c'>ST</text></svg>">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
