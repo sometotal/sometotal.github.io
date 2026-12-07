@@ -116,40 +116,27 @@ def wordmark(size, height=None):
     return img.resize((size, height or size), Image.LANCZOS)
 
 
-def stacked(size, margin=0.08, gap=0.05, stretch=1.2):
+def stacked(size, margin=0.08, gap=0.05, stretch=1.2, bold=0.012):
     """Phone icon: SOME over TOTAL, justified. Both words are the same height
-    and the same width: SOME, the shorter word, is letter-spaced out to match
-    TOTAL. `stretch` makes the letters that much taller than normal."""
+    and width: SOME, the shorter word, is stretched wider to match TOTAL.
+    `stretch` makes the letters that much taller than normal; `bold` thickens
+    the strokes past the font's heaviest weight (as a share of the type size)."""
     from PIL import ImageDraw, ImageFont
-    font = ImageFont.truetype(FONT, 800)
+    px = 800
+    font = ImageFont.truetype(FONT, px)
+    grow = 2 * round(px * bold) + 1  # square dilation keeps the corners sharp
 
-    def glyph(ch):
-        bb = font.getbbox(ch)
-        m = Image.new("L", (bb[2] + 50, bb[3] + 50), 0)
-        ImageDraw.Draw(m).text((0, 0), ch, font=font, fill=255)
-        return m.crop(m.getbbox())
+    def word(t):
+        bb = font.getbbox(t)
+        m = Image.new("L", (bb[2] + 100, bb[3] + 100), 0)
+        ImageDraw.Draw(m).text((50, 50), t, font=font, fill=255)
+        return m.filter(ImageFilter.MaxFilter(grow)).crop(m.filter(ImageFilter.MaxFilter(grow)).getbbox())
 
     w = 1024
     inner, g = w * (1 - 2 * margin), w * gap
-    # Lay TOTAL out normally (with the font's own spacing and kerning).
-    bb = font.getbbox("TOTAL")
-    total = Image.new("L", (bb[2] + 50, bb[3] + 50), 0)
-    ImageDraw.Draw(total).text((0, 0), "TOTAL", font=font, fill=255)
-    total = total.crop(total.getbbox())
-    scale = inner / total.width
-    cap = total.height  # cap height at size 800
-    # SOME: same size, letters spread evenly so the word is as wide as TOTAL.
-    letters = [glyph(c) for c in "SOME"]
-    space = (total.width - sum(x.width for x in letters)) / (len(letters) - 1)
-    some = Image.new("L", total.size, 0)
-    x = 0.0
-    for gl in letters:
-        some.paste(gl, (round(x), cap - gl.height if gl.height <= cap else 0))
-        x += gl.width + space
-    some = some.crop(some.getbbox())
-    words = [some, total]
-    h = round(cap * scale * stretch)
-    words = [x.resize((round(inner), round(x.height * scale * stretch)), Image.LANCZOS) for x in words]
+    some, total = word("SOME"), word("TOTAL")
+    h = round(total.height * inner / total.width * stretch)
+    words = [x.resize((round(inner), h), Image.LANCZOS) for x in (some, total)]
     img = Image.new("RGB", (w, w), "#111111")
     y = (w - 2 * h - g) / 2
     for x in words:
