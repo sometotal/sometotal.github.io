@@ -83,6 +83,66 @@
     if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
   });
 
+  // Share: copy (or, on phones, open the share sheet with) a link to the
+  // selected track: this page plus ?song=<title-and-mix slug>.
+  var shareBtn = deck.querySelector('.share');
+  var shareDone = deck.querySelector('.share-done');
+  var doneTimer;
+  function songUrl(b) {
+    return location.origin + location.pathname + '?song=' + encodeURIComponent(b.dataset.song);
+  }
+  function said(msg) {
+    shareDone.textContent = msg;
+    clearTimeout(doneTimer);
+    doneTimer = setTimeout(function () { shareDone.textContent = ''; }, 2500);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var b = buttons[current];
+    var url = songUrl(b);
+    var name = b.querySelector('.name').textContent;
+    var note = b.querySelector('.note');
+    var label = name + (note ? ' (' + note.textContent + ')' : '');
+    // Phones get the native share sheet (Messages, etc.); desktops copy.
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: label + ' · ' + deck.dataset.artist, url: url }).catch(function () {});
+      return;
+    }
+    copy(url).then(function () { said('Link copied'); }, function () { window.prompt('Copy this link:', url); });
+  });
+
+  // Opened from a shared link (?song=...): select that track and try to play.
+  // Browsers usually block sound until the visitor taps, so if play() is
+  // refused, leave the track selected and point at the play button.
+  var wanted = new URLSearchParams(location.search).get('song');
+  if (wanted) {
+    wanted = wanted.toLowerCase();
+    var hit = -1;
+    buttons.forEach(function (b, i) { if (hit < 0 && b.dataset.song === wanted) hit = i; });
+    if (hit < 0) buttons.forEach(function (b, i) { if (hit < 0 && b.dataset.song.indexOf(wanted) === 0) hit = i; });
+    if (hit >= 0) {
+      load(hit, false);
+      var now = deck.querySelector('.now');
+      if (now.getBoundingClientRect().top > window.innerHeight * 0.6) now.scrollIntoView({ block: 'center' });
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { if (audio.paused) deck.classList.add('needs-tap'); });
+    }
+  }
+  audio.addEventListener('play', function () { deck.classList.remove('needs-tap'); });
+
   if ('mediaSession' in navigator) {
     navigator.mediaSession.setActionHandler('previoustrack', function () { load(current - 1, true); });
     navigator.mediaSession.setActionHandler('nexttrack', function () { load(current + 1, true); });

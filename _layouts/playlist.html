@@ -27,6 +27,7 @@ layout: default
             <div class="now-text">
               <p class="now-label">Track <span class="now-num">01</span> of {{ page.tracks.size | prepend: '0' | slice: -2, 2 }}</p>
               <p class="now-title">{{ page.tracks.first.title }}</p>
+              <p class="tap-hint">Tap play to listen</p>
             </div>
           </div>
           <div class="bar">
@@ -37,10 +38,12 @@ layout: default
           <div class="skip">
             <button class="prev" type="button">&larr; Prev</button>
             <button class="next" type="button">Next &rarr;</button>
+            <button class="share" type="button">Share song</button>
+            <span class="share-done" role="status" aria-live="polite"></span>
           </div>
 
           <ol class="pl-tracks">
-            {% for t in page.tracks %}<li><button type="button" data-src="{{ base }}{{ t.file | uri_escape }}"><span class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="t"><span class="name">{{ t.title }}</span>{% if t.year or t.note %}<span class="note">{% if t.year %}{{ t.year }}{% if t.note %} &middot; {% endif %}{% endif %}{{ t.note }}</span>{% endif %}</span><span class="time">{{ t.time }}</span></button></li>
+            {% for t in page.tracks %}<li><button type="button" data-src="{{ base }}{{ t.file | uri_escape }}" data-song="{{ t.title | append: ' ' | append: t.note | slugify }}"><span class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="t"><span class="name">{{ t.title }}</span>{% if t.year or t.note %}<span class="note">{% if t.year %}{{ t.year }}{% if t.note %} &middot; {% endif %}{% endif %}{{ t.note }}</span>{% endif %}</span><span class="time">{{ t.time }}</span></button></li>
             {% endfor %}
           </ol>
         </div>
