@@ -116,6 +116,32 @@ def wordmark(size, height=None):
     return img.resize((size, height or size), Image.LANCZOS)
 
 
+def stacked(size, margin=0.06, gap=0.045):
+    """Phone icon: SOME and TOTAL each stretched to the full width and,
+    together, the full height of the square. Poster-style, edge to edge."""
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.truetype(FONT, 800)
+
+    def word(t):
+        bb = font.getbbox(t)
+        m = Image.new("L", (bb[2] + 50, bb[3] + 50), 0)
+        ImageDraw.Draw(m).text((0, 0), t, font=font, fill=255)
+        return m.crop(m.getbbox())
+
+    w = 1024
+    inner, g = w * (1 - 2 * margin), w * gap
+    words = [word("SOME"), word("TOTAL")]
+    k = (inner - g) / sum(x.height * inner / x.width for x in words)  # vertical stretch to fill
+    words = [x.resize((round(inner), round(x.height * inner / x.width * k)), Image.LANCZOS) for x in words]
+    img = Image.new("RGB", (w, w), "#111111")
+    y = (w - sum(x.height for x in words) - g) / 2
+    for x in words:
+        paste_center_x = round((w - x.width) / 2)
+        img.paste(Image.new("RGB", x.size, "#ff4a1c"), (paste_center_x, round(y)), x)
+        y += x.height + g
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def main():
     style = sys.argv[1] if len(sys.argv) > 1 else "plain"
     mask = letters()
@@ -126,7 +152,7 @@ def main():
         small = lambda size: tile(mask, size, bg, fg)
     small(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     small(32).save(os.path.join(ROOT, "favicon-32.png"))
-    big = wordmark if style == "plain" else small
+    big = stacked if style == "plain" else small
     big(180).save(os.path.join(ROOT, "apple-touch-icon.png"))
     big(192).save(os.path.join(ROOT, "icon-192.png"))
     big(512).save(os.path.join(ROOT, "icon-512.png"))
