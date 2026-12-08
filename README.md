@@ -7,7 +7,11 @@ The site is built by GitHub Pages' built-in Jekyll.
 
 - Artists live in `_artists/<slug>.md` and get a page at `/artists/<slug>/`.
 - Releases live in `_releases/str-00N.md` and get a page at `/releases/str-00N/`.
-  Set `artist:` to the artist's file name (e.g. `discount-fireworks`).
+  Set `artist:` to the artist's file name (e.g. `discount-fireworks`). For a
+  joint release, list the other artists in `co_artists:` (e.g. `[joe-sepi]`); it
+  then shows on each of their pages and both names show on the release.
+- An artist who also has a PVX page sets `pvx:` to their slug in `_data/pvx.yml`:
+  their PVX records show on their artist page, and the two pages link each other.
 - The homepage lists, counts and catalog range update themselves from these files.
 
 Copy an existing file and edit the front matter to add a new one. Preview locally with

@@ -5,10 +5,12 @@ layout: default
 {% assign label = site.data.pvx %}
 {% assign a = label.artists | where: 'slug', page.artist | first %}
 {% assign records = site.distribution | where: 'artist', page.artist | sort: 'order' %}
+{% assign st = site.artists | where: 'pvx', page.artist | first %}
     <section class="page-head">
       <p class="kicker"><a href="/distribution/pvx/">{{ label.name }}</a> &middot; {{ a.where }}</p>
       <h1 class="page-title">{{ a.name }}</h1>
       {% if a.tagline %}<p class="page-sub">{{ a.tagline }}</p>{% endif %}
+      {% if st %}<p class="page-sub"><a href="{{ st.url }}">Now on Some Total &rarr;</a></p>{% endif %}
     </section>
 
     <section class="block">
@@ -24,6 +26,7 @@ layout: default
           <li><span>Label</span><span><a href="/distribution/pvx/">{{ label.name }}</a></span></li>
           <li><span>Distribution</span><span>Some Total</span></li>
           <li><span>Records</span><span>{{ records.size }}</span></li>
+          {% if st %}<li><span>Now</span><span><a href="{{ st.url }}">On Some Total &rarr;</a></span></li>{% endif %}
           {% if a.bandcamp %}<li><span>Links</span><span><a href="{{ a.bandcamp }}">Bandcamp &rarr;</a></span></li>{% endif %}
         </ul>
         </aside>

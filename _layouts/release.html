@@ -2,11 +2,13 @@
 layout: default
 ---
 {% assign a = site.artists | where: 'slug', page.artist | first %}
+{% capture byline %}<a href="{{ a.url }}">{{ a.title }}</a>{% for slug in page.co_artists %}{% assign co = site.artists | where: 'slug', slug | first %}{% if forloop.last %} &amp; {% else %}, {% endif %}<a href="{{ co.url }}">{{ co.title }}</a>{% endfor %}{% endcapture %}
+{% capture names %}{{ a.title }}{% for slug in page.co_artists %}{% assign co = site.artists | where: 'slug', slug | first %}{% if forloop.last %} &amp; {% else %}, {% endif %}{{ co.title }}{% endfor %}{% endcapture %}
 {% assign others = site.releases | where: 'artist', page.artist | sort: 'cat' | reverse %}
     <section class="page-head">
       <p class="kicker">{{ page.cat }}{% if page.status %} &middot; {{ page.status }}{% endif %}</p>
       <h1 class="page-title">{{ page.title }}</h1>
-      <p class="page-sub"><a href="{{ a.url }}">{{ a.title }}</a></p>
+      <p class="page-sub">{{ byline }}</p>
     </section>
 
     <section class="block">
@@ -15,14 +17,14 @@ layout: default
         {% assign n = page.tracks.size | default: 0 %}
         {% if page.bandcamp_embed contains 'track=' %}{% assign h = 470 %}{% else %}{% assign h = n | times: 33 | plus: 470 %}{% endif %}
         {% if page.bandcamp_package %}{% assign h = h | plus: 53 %}{% endif %}
-        <iframe class="player" style="height: {{ h }}px;" title="{{ page.title }} by {{ a.title }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/{% if page.bandcamp_package %}package={{ page.bandcamp_package }}/{% endif %}transparent=true/" seamless loading="lazy"><a href="{{ page.bandcamp }}">{{ page.title }} by {{ a.title }}</a></iframe>
+        <iframe class="player" style="height: {{ h }}px;" title="{{ page.title }} by {{ names }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/{% if page.bandcamp_package %}package={{ page.bandcamp_package }}/{% endif %}transparent=true/" seamless loading="lazy"><a href="{{ page.bandcamp }}">{{ page.title }} by {{ names }}</a></iframe>
         {% else %}
         <img class="cover" src="{{ page.cover }}" alt="{{ page.title }} cover art">
         {% endif %}
         <div>
           <ul class="facts">
             <li><span>Catalog</span><span>{{ page.cat }}</span></li>
-            <li><span>Artist</span><span><a href="{{ a.url }}">{{ a.title }}</a></span></li>
+            <li><span>Artist{% if page.co_artists %}s{% endif %}</span><span>{{ byline }}</span></li>
             <li><span>Format</span><span>{{ page.type }}{% if page.edition %} &middot; {{ page.edition }}{% endif %}</span></li>
             <li><span>Released</span><span>{% if page.date_exact == false %}{{ page.date | date: '%Y' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}</span></li>
           </ul>
