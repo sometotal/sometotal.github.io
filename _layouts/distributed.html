@@ -8,7 +8,7 @@ layout: default
     <section class="page-head">
       <p class="kicker"><a href="/distribution/pvx/">{{ label.name }}</a> &middot; Distributed by Some Total</p>
       <h1 class="page-title">{{ page.title }}</h1>
-      <p class="page-sub"><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></p>
+      <p class="page-sub"><a href="/distribution/pvx/{{ a.slug }}/">{{ a.name }}</a></p>
     </section>
 
     <section class="block">
@@ -26,7 +26,7 @@ layout: default
           <ul class="facts">
             <li><span>Label</span><span><a href="/distribution/pvx/">{{ label.name }}</a></span></li>
             <li><span>Distribution</span><span>Some Total</span></li>
-            <li><span>Artist</span><span><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></span></li>
+            <li><span>Artist</span><span><a href="/distribution/pvx/{{ a.slug }}/">{{ a.name }}</a></span></li>
             <li><span>Format</span><span>{{ page.type }}{% if page.edition %} &middot; {{ page.edition }}{% endif %}</span></li>
             {% unless page.undated %}<li><span>Released</span><span>{% if page.date_exact == false %}{{ page.date | date: '%Y' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}{% if page.date_note %} ({{ page.date_note | downcase }}){% endif %}</span></li>{% endunless %}
           </ul>

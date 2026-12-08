@@ -39,29 +39,14 @@ cover: /images/pvx/killer-wails.jpg
     <section class="block">
       <h2 class="label">02 &mdash; Artists</h2>
       <ul class="roster">
-        {% for a in label.artists %}{% assign n = records | where: 'artist', a.slug | size %}<li><a href="#{{ a.slug }}"><span class="name">{{ a.name }}</span><span class="where">{{ a.where }} &middot; {{ n }} record{% if n != 1 %}s{% endif %}</span></a></li>
+        {% for a in label.artists %}{% assign n = records | where: 'artist', a.slug | size %}<li><a href="/distribution/pvx/{{ a.slug }}/"><span class="name">{{ a.name }}</span><span class="where">{{ a.where }} &middot; {{ n }} record{% if n != 1 %}s{% endif %}</span></a></li>
         {% endfor %}
       </ul>
     </section>
 
-    {% for a in label.artists %}{% assign mine = records | where: 'artist', a.slug %}
-    <section id="{{ a.slug }}" class="block">
-      <h2 class="label">{{ forloop.index | plus: 2 | prepend: '0' | slice: -2, 2 }} &mdash; {{ a.name }}</h2>
-      {% if a.bio or a.tagline %}
-      <div class="about">
-        <div class="prose">
-          {% if a.tagline %}<p class="lede">{{ a.tagline }}</p>{% endif %}
-          {{ a.bio }}
-        </div>
-        <ul class="facts">
-          <li><span>From</span><span>{{ a.where }}</span></li>
-          <li><span>Records</span><span>{{ mine.size }}</span></li>
-          {% if a.bandcamp %}<li><span>Links</span><span><a href="{{ a.bandcamp }}">Bandcamp &rarr;</a></span></li>{% endif %}
-        </ul>
-      </div>
-      {% endif %}
+    <section class="block">
+      <h2 class="label">03 &mdash; Records</h2>
       <ul class="releases">
-        {% for r in mine %}{% include distributed-card.html release=r hide_artist=true %}{% endfor %}
+        {% for r in records %}{% include distributed-card.html release=r %}{% endfor %}
       </ul>
     </section>
-    {% endfor %}

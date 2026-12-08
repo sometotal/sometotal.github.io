@@ -25,7 +25,10 @@ don't count toward the label's releases or catalog numbers.
   and `date_note:` for something like "Digital release".
 - `_data/pvx.yml` holds the label and its artists (name, home town, Bandcamp,
   bio from pvxrecords.com).
-- `/distribution/pvx/` lists every artist with their records; the homepage's
+- Each PVX artist has a page at `/distribution/pvx/<slug>/` (a one-line
+  `distribution/pvx/<slug>/index.html` with `layout: pvx-artist`), showing
+  their bio and records. `/distribution/pvx/` lists the artists and every
+  record; the homepage's
   Distribution section shows them all.
 - Cover art is in `images/pvx/`, copied from the pvxrecords.com repo.
 

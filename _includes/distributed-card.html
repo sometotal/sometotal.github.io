@@ -4,7 +4,7 @@
   <div class="meta">
     <p class="cat">{{ site.data.pvx.short }} &middot; Distributed</p>
     <h3><a href="{{ r.url }}">{{ r.short | default: r.title }}</a></h3>
-    {% unless include.hide_artist %}<p class="artist"><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></p>{% endunless %}
+    {% unless include.hide_artist %}<p class="artist"><a href="/distribution/pvx/{{ a.slug }}/">{{ a.name }}</a></p>{% endunless %}
     <p>{{ r.type }}{% unless r.undated %} &middot; {{ r.date | date: '%Y' }}{% endunless %}{% if r.edition %} &middot; {{ r.edition }}{% endif %}</p>
     <p class="links">
       <a href="{{ r.url }}">Details</a>
