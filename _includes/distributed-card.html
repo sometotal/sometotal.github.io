@@ -1,0 +1,15 @@
+{% assign r = include.release %}{% assign a = site.data.pvx.artists | where: 'slug', r.artist | first %}
+<li class="release">
+  <a class="cover-link" href="{{ r.url }}">{% if r.cover %}<img class="cover" src="{{ r.cover }}" alt="{{ r.title }} cover art" loading="lazy">{% else %}<div class="cover cover-b cover-t" aria-hidden="true"><span>{{ r.title }}</span></div>{% endif %}</a>
+  <div class="meta">
+    <p class="cat">{{ site.data.pvx.short }} &middot; Distributed</p>
+    <h3><a href="{{ r.url }}">{{ r.short | default: r.title }}</a></h3>
+    {% unless include.hide_artist %}<p class="artist"><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></p>{% endunless %}
+    <p>{{ r.type }}{% unless r.undated %} &middot; {{ r.date | date: '%Y' }}{% endunless %}{% if r.edition %} &middot; {{ r.edition }}{% endif %}</p>
+    <p class="links">
+      <a href="{{ r.url }}">Details</a>
+      {% if r.bandcamp %}<a href="{{ r.bandcamp }}">Bandcamp</a>{% endif %}
+      {% if r.apple_music %}<a href="{{ r.apple_music }}">Apple Music</a>{% endif %}
+    </p>
+  </div>
+</li>

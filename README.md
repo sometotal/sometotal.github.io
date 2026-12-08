@@ -13,6 +13,22 @@ The site is built by GitHub Pages' built-in Jekyll.
 Copy an existing file and edit the front matter to add a new one. Preview locally with
 `jekyll serve`.
 
+## Distribution (PVX)
+
+Some Total also distributes the Pensamplivox (PVX) catalog. These are PVX
+records, not Some Total releases, so they live apart from `_releases/` and
+don't count toward the label's releases or catalog numbers.
+
+- Each record is `_distribution/pvx/<name>.md`, with a page at
+  `/distribution/pvx/<name>/`. `order:` sets its place in the lists; `artist:`
+  is a slug from `_data/pvx.yml`. Use `undated: true` when the year is unknown,
+  and `date_note:` for something like "Digital release".
+- `_data/pvx.yml` holds the label and its artists (name, home town, Bandcamp,
+  bio from pvxrecords.com).
+- `/distribution/pvx/` lists every artist with their records; the homepage's
+  Distribution section shows them all.
+- Cover art is in `images/pvx/`, copied from the pvxrecords.com repo.
+
 ## Playlists
 
 Playlists are a hidden corner of the site: nothing on the public pages links

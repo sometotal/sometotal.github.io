@@ -623,3 +623,7 @@ img.cover { width: 100%; height: auto; object-fit: cover; display: block; }
 @media (prefers-reduced-motion: reduce) {
   .needs-tap .play { animation: none; box-shadow: 6px 6px 0 var(--ink); }
 }
+
+/* Distribution (PVX): an artist's about block followed by its records. */
+.about + .releases { margin-top: clamp(32px, 4vw, 56px); }
+.about .buy { margin-top: 0; }

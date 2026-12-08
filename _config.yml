@@ -12,6 +12,10 @@ collections:
   playlists:
     output: true
     permalink: /playlists/:path/
+  # Records Some Total distributes for other labels: _distribution/<label>/<name>.md
+  distribution:
+    output: true
+    permalink: /distribution/:path/
 
 # Where playlist audio lives: the Cloudflare R2 bucket's address (planned; not
 # live until sometotal.com's DNS is on Cloudflare). A playlist's `audio:`
@@ -32,3 +36,5 @@ defaults:
     values: { layout: release }
   - scope: { path: "", type: playlists }
     values: { layout: playlist }
+  - scope: { path: "", type: distribution }
+    values: { layout: distributed }
