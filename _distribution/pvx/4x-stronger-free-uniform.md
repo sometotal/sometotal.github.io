@@ -10,6 +10,9 @@ date_exact: false
 summary: "4x Stronger / Free Uniform by Farm Team, from the Pensamplivox (PVX) catalog, distributed by Some Total."
 cover: /images/pvx/4x-stronger-free-uniform.jpg
 bandcamp: https://farmteam.bandcamp.com/album/four-times-stronger
+bandcamp_embed: album=3293067301
+embed_tracks: 8
+also_embed: { title: Free Uniform, embed: album=4093037941, tracks: 5, url: https://farmteam.bandcamp.com/album/free-uniform }
 apple_music: https://music.apple.com/us/album/four-times-stronger/456386024
 more: { name: "Free Uniform on Bandcamp", url: https://farmteam.bandcamp.com/album/free-uniform }
 tracks:

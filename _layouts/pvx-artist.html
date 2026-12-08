@@ -17,6 +17,8 @@ layout: default
         <div class="prose">
           {% if a.bio %}{{ a.bio }}{% else %}<p>{{ a.name }} put out {{ records.size }} record{% if records.size != 1 %}s{% endif %} on {{ label.name }}, now distributed by Some Total.</p>{% endif %}
         </div>
+        <aside class="artist-aside">
+        {% if a.photo %}<img class="photo" src="{{ a.photo }}" alt="{{ a.name }}">{% endif %}
         <ul class="facts">
           <li><span>From</span><span>{{ a.where }}</span></li>
           <li><span>Label</span><span><a href="/distribution/pvx/">{{ label.name }}</a></span></li>
@@ -24,6 +26,7 @@ layout: default
           <li><span>Records</span><span>{{ records.size }}</span></li>
           {% if a.bandcamp %}<li><span>Links</span><span><a href="{{ a.bandcamp }}">Bandcamp &rarr;</a></span></li>{% endif %}
         </ul>
+        </aside>
       </div>
     </section>
 

@@ -14,9 +14,12 @@ layout: default
     <section class="block">
       <div class="release-main">
         {% if page.bandcamp_embed %}
-        {% assign n = page.tracks.size | default: 0 %}
+        {% assign n = page.embed_tracks | default: page.tracks.size | default: 0 %}
         {% assign h = n | times: 33 | plus: 470 %}
         <iframe class="player" style="height: {{ h }}px;" title="{{ page.title }} by {{ a.name }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/transparent=true/" seamless loading="lazy"><a href="{{ page.bandcamp }}">{{ page.title }} by {{ a.name }}</a></iframe>
+        {% elsif page.apple_music %}
+        {% assign apple_embed = page.apple_music | replace: 'https://music.apple.com/', 'https://embed.music.apple.com/' %}
+        <iframe class="player" style="height: 450px;" title="{{ page.title }} by {{ a.name }} on Apple Music" src="{{ apple_embed }}" allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" loading="lazy"></iframe>
         {% elsif page.cover %}
         <img class="cover" src="{{ page.cover }}" alt="{{ page.title }} cover art">
         {% else %}
@@ -40,7 +43,16 @@ layout: default
       </div>
     </section>
 
-    {% if page.tracks and page.bandcamp_embed == nil %}
+    {% if page.also_embed %}{% assign e = page.also_embed %}
+    <section class="block">
+      <h2 class="label">Also on this CD: {{ e.title }}</h2>
+      <div class="release-main">
+        <iframe class="player" style="height: {{ e.tracks | times: 33 | plus: 470 }}px;" title="{{ e.title }} by {{ a.name }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ e.embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/transparent=true/" seamless loading="lazy"><a href="{{ e.url }}">{{ e.title }} by {{ a.name }}</a></iframe>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.tracks and page.bandcamp_embed == nil and page.apple_music == nil %}
     <section class="block">
       <h2 class="label">Tracklist</h2>
       <ol class="tracks">

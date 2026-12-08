@@ -4,6 +4,7 @@ name: Pensamplivox Records
 short: PVX
 site: https://pvxrecords.com/
 where: Wicker Park, Chicago
+# An artist's `photo:` shows on their page; leave it out until there is one.
 artists:
   - slug: bearhawk
     name: "Bearhawk"
@@ -28,6 +29,7 @@ artists:
     tagline: "It’s in the water"
     where: "Olympia"
     bandcamp: https://foe21.bandcamp.com/
+    photo: https://f4.bcbits.com/img/0024728959_10.jpg
     bio: "<p>A billion ants, happening perfectly, create order out of chaos... a collective, pounding rhythm formed by random individuals. Free of monotony, flat lines. A fertile soil, a healthy soul, from which rank tunes are born and bred... sons and daughters, sired by their makers. Songs from the heart, for those whose beat fiercely.</p><p>Don't get me wrong. This ain't no Nature Rock.<br> This is F.O.E. - #21 that is. The big building on the corner that no one notices, even after it is gone...mostly. So, let us digress, splay, or...&quot;Spill the milk&quot; as they say. Ladies and gentlemen, with none ado further, I bring you... Friends of Enemies.</p><p>Question: Was F.O.E. fueled by, &quot;The only six-foot Asian stoner who could make your white-ass sound like Jimi Hendrix?&quot;<br> Answer: Perhaps. Or most definitely... if you find it near impossible to ignore the overcharged snare rolls (read: snarls!). But why would you want to do that anyway? Face it. It's cardiatic. And that is good for you.</p><p>The music of F.O.E. was officially lacerating. Raucous. Partied more than preached. Floodgate vocals: sung-yelled in English, but the words had different meanings. The dueling gee-tar attack sliced and diced, groped and doped. Left you out to dry. While the pummeling drums and the mean-streaking bass supplied the attitude. A little bit angry, a little bit full of it. A wee bit tongue-in-cheek, and a tad of the ol' fist-between-the-cheeks, 'Ho, Ho, Ho!'<br> F.O.E. roared like lions... until they didn't.</p>"
   - slug: gasmask
     name: "GasMasK"
@@ -38,6 +40,7 @@ artists:
     name: "Joe Sepi"
     where: "Chicago"
     bandcamp: https://joesepi.bandcamp.com/
+    photo: https://f4.bcbits.com/img/0000012978_10.jpg
     bio: "<p>Over the years, Joe Sepi «The Man» found himself creating and dismantling bands in many interesting places. Performing music across the U.S. under various names and bands and guises for nearly two decades, this recovering Olympia WA / New York / Boise / Bennington VT resident found himself in Chicago, bursting with stellar music and a smashing new performing group.</p><p>Concurrently, “joesepi” «The Plan» was a banner name for countless hours of kitchen-sink recording sessions. Tons of Joe’s songs found a home fixed to tape with the able hands and hooves of a revolving door studio lineup: countless contributions from friends old and new, including the brash drumming of Silkworm’s dearly-missed Michael Dahlquist, the keyboard addict squech and roll of the Infrasonics, the walloping thwap of Chevelle’s Dean Bernadini, and musical foxhole kin Jon, Jim &amp; Dan of the mighty Century Rocket Building.</p><p>Over time, this fluid and flexible approach reinforced Joe’s songs across a variety of styles, manners and influences. Take the melted-Sabbath riffing of “Heliocentric Model”, or the jangly power-pop of the Found Magazine-approved “Dear Jessica,” From the glassy &amp; brooding “Frail Common Animal” to the sentimental “Windowsill Again” the only constants in this winning formula have been Joe’s heart-on-sleeve voice, magic rocket guitar, and change.</p><p>Almost unknowingly (almost), Joe Sepi had become an institution. Flush with music in pocket, and heeding the desire to bring the sounds of the studio to the stage, a performance arm for the output was assembled, called (………….wait for it……………) joesepi.</p><p>joesepi «The Band» played many a show, presenting years and years of old and new songwriting, now alive and rehearsed. At times burly and abrasive, at others bright and brittle, but always quite simply rock music. Rock music that will not present itself in the exact same manner twice.</p><p>Unless you play the disc again.</p>"
   - slug: lonnie-giles-all-star-team
     name: "Lonnie Giles All Star Team"
