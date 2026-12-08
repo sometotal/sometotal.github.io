@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{% comment %}A record Some Total distributes for another label (today: Pensamplivox / PVX). Not a Some Total release.{% endcomment %}
+{% assign label = site.data.pvx %}
+{% assign a = label.artists | where: 'slug', page.artist | first %}
+{% assign others = site.distribution | where: 'artist', page.artist | sort: 'order' %}
+    <section class="page-head">
+      <p class="kicker"><a href="/distribution/pvx/">{{ label.name }}</a> &middot; Distributed by Some Total</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      <p class="page-sub"><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></p>
+    </section>
+
+    <section class="block">
+      <div class="release-main">
+        {% if page.bandcamp_embed %}
+        {% assign n = page.tracks.size | default: 0 %}
+        {% assign h = n | times: 33 | plus: 470 %}
+        <iframe class="player" style="height: {{ h }}px;" title="{{ page.title }} by {{ a.name }} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/{{ page.bandcamp_embed }}/size=large/bgcol=ffffff/linkcol=ff4a1c/transparent=true/" seamless loading="lazy"><a href="{{ page.bandcamp }}">{{ page.title }} by {{ a.name }}</a></iframe>
+        {% elsif page.cover %}
+        <img class="cover" src="{{ page.cover }}" alt="{{ page.title }} cover art">
+        {% else %}
+        <div class="cover cover-b cover-t" aria-hidden="true"><span>{{ page.title }}</span></div>
+        {% endif %}
+        <div>
+          <ul class="facts">
+            <li><span>Label</span><span><a href="/distribution/pvx/">{{ label.name }}</a></span></li>
+            <li><span>Distribution</span><span>Some Total</span></li>
+            <li><span>Artist</span><span><a href="/distribution/pvx/#{{ a.slug }}">{{ a.name }}</a></span></li>
+            <li><span>Format</span><span>{{ page.type }}{% if page.edition %} &middot; {{ page.edition }}{% endif %}</span></li>
+            {% unless page.undated %}<li><span>Released</span><span>{% if page.date_exact == false %}{{ page.date | date: '%Y' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}{% if page.date_note %} ({{ page.date_note | downcase }}){% endif %}</span></li>{% endunless %}
+          </ul>
+          <p class="buy">
+            {% if page.bandcamp %}<a class="cta" href="{{ page.bandcamp }}">Listen &amp; buy on Bandcamp</a>{% endif %}
+            {% if page.apple_music %}<a class="{% if page.bandcamp %}more{% else %}cta{% endif %}" href="{{ page.apple_music }}">{% if page.bandcamp %}Apple Music &rarr;{% else %}Listen on Apple Music{% endif %}</a>{% endif %}
+            {% if page.more %}<a class="more" href="{{ page.more.url }}">{{ page.more.name }} &rarr;</a>{% endif %}
+            {% unless page.bandcamp or page.apple_music %}<span class="say">Not online yet.</span>{% endunless %}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {% if page.tracks and page.bandcamp_embed == nil %}
+    <section class="block">
+      <h2 class="label">Tracklist</h2>
+      <ol class="tracks">
+        {% for t in page.tracks %}<li><span>{{ t.title }}</span><span>{{ t.time }}</span></li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% assign body = content | strip %}{% if body != '' %}
+    <section class="block">
+      <h2 class="label">Notes &amp; credits</h2>
+      <div class="about">
+        <div class="prose">{{ content }}</div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if others.size > 1 %}
+    <section class="block">
+      <h2 class="label">More from {{ a.name }} on {{ label.short }}</h2>
+      <ul class="releases">
+        {% for r in others %}{% if r.url != page.url %}{% include distributed-card.html release=r hide_artist=true %}{% endif %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}

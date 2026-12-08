@@ -1,0 +1,67 @@
+---
+layout: default
+title: Pensamplivox Records
+summary: Pensamplivox (PVX) was a scrappy little label out of Wicker Park, Chicago. Some Total distributes its catalog.
+cover: /images/pvx/killer-wails.jpg
+---
+{% assign label = site.data.pvx %}
+{% assign records = site.distribution | where: 'label', 'pvx' | sort: 'order' %}
+    <section class="page-head">
+      <p class="kicker">Distribution &middot; {{ label.where }}</p>
+      <h1 class="page-title">{{ label.name }}</h1>
+      <p class="page-sub">Distributed by Some Total</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label">01 &mdash; About</h2>
+      <div class="about">
+        <div class="prose">
+          <p class="lede">
+            Pensamplivox (PVX to its friends) was a scrappy little label out of
+            Wicker Park, Chicago, with a big appetite for loud, strange,
+            gloriously messed-up rock.
+          </p>
+          <p>
+            What began as a home for a band of misfits grew to house many
+            friends from a larger music circle. Some Total now looks after the
+            PVX catalog: these are PVX records, distributed by Some Total.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><span>Artists</span><span>{{ label.artists.size }}</span></li>
+          <li><span>Records</span><span>{{ records.size }}</span></li>
+          <li><span>From</span><span>{{ label.where }}</span></li>
+          <li><span>Label site</span><span><a href="{{ label.site }}">pvxrecords.com &rarr;</a></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="label">02 &mdash; Artists</h2>
+      <ul class="roster">
+        {% for a in label.artists %}{% assign n = records | where: 'artist', a.slug | size %}<li><a href="#{{ a.slug }}"><span class="name">{{ a.name }}</span><span class="where">{{ a.where }} &middot; {{ n }} record{% if n != 1 %}s{% endif %}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% for a in label.artists %}{% assign mine = records | where: 'artist', a.slug %}
+    <section id="{{ a.slug }}" class="block">
+      <h2 class="label">{{ forloop.index | plus: 2 | prepend: '0' | slice: -2, 2 }} &mdash; {{ a.name }}</h2>
+      {% if a.bio or a.tagline %}
+      <div class="about">
+        <div class="prose">
+          {% if a.tagline %}<p class="lede">{{ a.tagline }}</p>{% endif %}
+          {{ a.bio }}
+        </div>
+        <ul class="facts">
+          <li><span>From</span><span>{{ a.where }}</span></li>
+          <li><span>Records</span><span>{{ mine.size }}</span></li>
+          {% if a.bandcamp %}<li><span>Links</span><span><a href="{{ a.bandcamp }}">Bandcamp &rarr;</a></span></li>{% endif %}
+        </ul>
+      </div>
+      {% endif %}
+      <ul class="releases">
+        {% for r in mine %}{% include distributed-card.html release=r hide_artist=true %}{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}

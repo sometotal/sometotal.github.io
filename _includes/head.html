@@ -1,9 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'playlists' %}{% include playlist-band.html playlist=page %}{% assign by = band.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'releases' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
+{% if page.layout == 'home' %}{% assign t = site.title %}{% elsif page.collection == 'playlists' %}{% include playlist-band.html playlist=page %}{% assign by = band.title | default: page.band %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'releases' %}{% assign a = site.artists | where: 'slug', page.artist | first %}{% assign by = a.title %}{% capture t %}{{ page.title }}{% if by %} by {{ by }}{% endif %} · {{ site.title }}{% endcapture %}{% elsif page.collection == 'distribution' %}{% assign da = site.data.pvx.artists | where: 'slug', page.artist | first %}{% capture t %}{{ page.title }} by {{ da.name }} · {{ site.title }}{% endcapture %}{% else %}{% capture t %}{{ page.title }} · {{ site.title }}{% endcapture %}{% endif %}
 {% assign desc = page.summary | default: site.description %}
 {% comment %}Link-preview image: the page's own cover or photo, else (playlists) its artist's photo, else the logo.{% endcomment %}
-{% assign artist_photo = nil %}{% if page.artist %}{% assign pa = site.artists | where: 'slug', page.artist | first %}{% assign artist_photo = pa.photo %}{% endif %}
+{% assign artist_photo = nil %}{% if page.artist and page.collection != 'distribution' %}{% assign pa = site.artists | where: 'slug', page.artist | first %}{% assign artist_photo = pa.photo %}{% endif %}
 {% assign img = page.cover | default: page.photo | default: artist_photo | default: '/images/some-total-share.png' %}
 {% unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <title>{{ t | strip }}</title>
@@ -15,7 +15,7 @@
 <meta property="og:image" content="{{ img }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:type" content="{% if page.collection == 'releases' %}music.album{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page.collection == 'releases' or page.collection == 'distribution' %}music.album{% else %}website{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1efe9">
 <link rel="icon" href="/favicon.ico" sizes="48x48">

@@ -1,0 +1,45 @@
+# Pensamplivox (PVX) Records, the catalog Some Total distributes.
+# Artist bios are from pvxrecords.com, in the bands' own words.
+name: Pensamplivox Records
+short: PVX
+site: https://pvxrecords.com/
+where: Wicker Park, Chicago
+artists:
+  - slug: bearhawk
+    name: "Bearhawk"
+    tagline: "Killer Wails of Louderness"
+    where: "Chicago"
+    bandcamp: https://thebearhawk.bandcamp.com/
+    bio: "<p>&quot;They feel like your favorite pair of jeans. They're frickin sweet!&quot; - Nameless fan at sold-out Metro with Built to Spill.</p><p>BEARHAWK is on the indie-lover's must-have list for a reason, they effortlessly deliver sounds that are musically massive and drive people. They're a 4-boy quartet from Chicago with serious range. They say what you want your rock bands to say, and they sound like that tantrum you had last week.</p><p>When you get the album you'll notice everything from organs and acoustics, to Sepi shredding your room in half with a solo. There are walls of sound that will make you want to break something. Which is perfect because, Jim's symbols sound like rocks breaking glass. You will get moved. Especially when the meat of the songs is introduced. Jon's bass plays like it's in the hands of God's little brother. And God's little brother rips.</p><p>This phenomenon called BEARHAWK is all too weird considering these guys are simple organic midwest. Chances are you've seen one of them on the street. They're charm is born of honesty and endless creativity. They surf the lake, (that's right) bike the shore, hug dogs and rock crowds. These are the guys you don't want anyone else to know about so they can be all yours.</p>"
+  - slug: century-rocket-building
+    name: "Century Rocket Building"
+    tagline: "Building Rocket Centuries"
+    where: "Chicago"
+    bandcamp: https://centuryrocketbuilding.bandcamp.com/
+    bio: "<p>In the here and now, to work the craft and make music that solves for an aggregate of rock reflex, art-punk nuts and a slight jazz fever. The CRB: slightly like something else, but with a new pair of glasses and cleaned up nice, gosh darn it, with a new towel and a slight trim, short-back-and-sides, thankyouverymuch.</p><p>[the] Century Rocket Building drapes its conceptual arms lovingly around these three human engineers:</p><p>Mr. James MacGregor: Left of center, but sweet. Tectonic anthropologist, sound analyst, part-time architect. Can sit in front of bass amp contemplating the arrangement and feel of one note (for hours). A sucker for a tritone.</p><p>Mr. Jonathan Olmsted: Solid neck. Great-grand relative of the designer of Central Park, NYC (amongst others). Carver of six-string landscapes from raw earth. Anthems from planet rhythms. Stars sleep upon his brow.</p><p>Mr. Joseph &quot;Sepi&quot; Messina III: Happy-go-lucky fret whiz. The guy who knows a guy and they all know him. Magnetic maniac who either has a kind word or a snappy quip for folks of all ages. The notes, they warm themselves at his fingers.</p><p>Mr. Dan Smith: No introductions necessary.</p><p>Formermber:<br> Mr. Keith Blaze: Cute as all heck. Disney could sue for copyright infringement. Also by definition, an excellent speedjazzheavyrawkfunkcowpunk drummer. Inverting that works seamlessly as well. Staggeringly talented locus.</p>"
+  - slug: farm-team
+    name: "Farm Team"
+    tagline: "Go To Rock and Take A Left"
+    where: "Chicago"
+    bandcamp: https://farmteam.bandcamp.com/
+    bio: "<p>Nationwide travelers re-collide in Chicago after serving in many bands in many states. Loud and obnoxious not-rock in small basement. Neighbors complained once. Lots of dumb shows, one became a riot. Cleared rooms. Two Swedish bodybuilders tipped us $5 apiece. Prolific Farmers. Put the thumbscrews to friends, pushed out 4XSTRONGER / FREE UNIFORM CD of previous EP's on Pensamplivox. Several local retailers actually carried it. Many Mid-West touring weekends. Established an all day music fest at Chicago's MUTINY. Olmer purchases luxury van. One tour was an East coast mini to NYC to attend the Monks Reunion. Continuing forward, eyes closed and swinging wildly. More recording. Full length &quot;We Still Dont Know&quot; happened.</p><p>Braundrum / MacBass / Olmguit / Sepitar</p>"
+  - slug: friends-of-enemies
+    name: "Friends of Enemies"
+    tagline: "It’s in the water"
+    where: "Olympia"
+    bandcamp: https://foe21.bandcamp.com/
+    bio: "<p>A billion ants, happening perfectly, create order out of chaos... a collective, pounding rhythm formed by random individuals. Free of monotony, flat lines. A fertile soil, a healthy soul, from which rank tunes are born and bred... sons and daughters, sired by their makers. Songs from the heart, for those whose beat fiercely.</p><p>Don't get me wrong. This ain't no Nature Rock.<br> This is F.O.E. - #21 that is. The big building on the corner that no one notices, even after it is gone...mostly. So, let us digress, splay, or...&quot;Spill the milk&quot; as they say. Ladies and gentlemen, with none ado further, I bring you... Friends of Enemies.</p><p>Question: Was F.O.E. fueled by, &quot;The only six-foot Asian stoner who could make your white-ass sound like Jimi Hendrix?&quot;<br> Answer: Perhaps. Or most definitely... if you find it near impossible to ignore the overcharged snare rolls (read: snarls!). But why would you want to do that anyway? Face it. It's cardiatic. And that is good for you.</p><p>The music of F.O.E. was officially lacerating. Raucous. Partied more than preached. Floodgate vocals: sung-yelled in English, but the words had different meanings. The dueling gee-tar attack sliced and diced, groped and doped. Left you out to dry. While the pummeling drums and the mean-streaking bass supplied the attitude. A little bit angry, a little bit full of it. A wee bit tongue-in-cheek, and a tad of the ol' fist-between-the-cheeks, 'Ho, Ho, Ho!'<br> F.O.E. roared like lions... until they didn't.</p>"
+  - slug: gasmask
+    name: "GasMasK"
+    tagline: "Harnessing Absurdity Almost Brilliantly Under Dank Skies"
+    where: "Chicago"
+    bio: "<p>Gathering only when the gathering was good. Four people and a few machines captured what is gas(mask). Like antennaes, they wrangled only the pure and obscure tangling frequencies with the gods to obtain the muse that is music. Never planning, never compromising, incorporating all that was available, GasMasK played while other things worked. Envision and enjoy what we are all a part of and put on a mask that is a gas.</p>"
+  - slug: joe-sepi
+    name: "Joe Sepi"
+    where: "Chicago"
+    bandcamp: https://joesepi.bandcamp.com/
+    bio: "<p>Over the years, Joe Sepi «The Man» found himself creating and dismantling bands in many interesting places. Performing music across the U.S. under various names and bands and guises for nearly two decades, this recovering Olympia WA / New York / Boise / Bennington VT resident found himself in Chicago, bursting with stellar music and a smashing new performing group.</p><p>Concurrently, “joesepi” «The Plan» was a banner name for countless hours of kitchen-sink recording sessions. Tons of Joe’s songs found a home fixed to tape with the able hands and hooves of a revolving door studio lineup: countless contributions from friends old and new, including the brash drumming of Silkworm’s dearly-missed Michael Dahlquist, the keyboard addict squech and roll of the Infrasonics, the walloping thwap of Chevelle’s Dean Bernadini, and musical foxhole kin Jon, Jim &amp; Dan of the mighty Century Rocket Building.</p><p>Over time, this fluid and flexible approach reinforced Joe’s songs across a variety of styles, manners and influences. Take the melted-Sabbath riffing of “Heliocentric Model”, or the jangly power-pop of the Found Magazine-approved “Dear Jessica,” From the glassy &amp; brooding “Frail Common Animal” to the sentimental “Windowsill Again” the only constants in this winning formula have been Joe’s heart-on-sleeve voice, magic rocket guitar, and change.</p><p>Almost unknowingly (almost), Joe Sepi had become an institution. Flush with music in pocket, and heeding the desire to bring the sounds of the studio to the stage, a performance arm for the output was assembled, called (………….wait for it……………) joesepi.</p><p>joesepi «The Band» played many a show, presenting years and years of old and new songwriting, now alive and rehearsed. At times burly and abrasive, at others bright and brittle, but always quite simply rock music. Rock music that will not present itself in the exact same manner twice.</p><p>Unless you play the disc again.</p>"
+  - slug: lonnie-giles-all-star-team
+    name: "Lonnie Giles All Star Team"
+    tagline: "Born For a Broken Man"
+    where: "Bennington · Olympia · Chicago"

@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign releases = site.releases | sort: 'cat' | reverse %}
+{% assign pvx = site.distribution | where: 'label', 'pvx' | sort: 'order' %}
 {% assign roster = site.artists | where_exp: 'a', 'a.roster != false' | sort: 'order' %}
     <section class="hero">
       <p class="kicker">Independent record label</p>
@@ -27,7 +28,7 @@ layout: default
           <li><span>Releases</span><span>{{ site.releases.size }}</span></li>
           <li><span>Format</span><span>Digital, vinyl</span></li>
           <li><span>Catalog</span><span>{{ releases.last.cat }}&ndash;{{ releases.first.cat }}</span></li>
-          <li><span>Before that</span><span><a href="https://pvxrecords.com/">Pensamplivox Records &rarr;</a></span></li>
+          <li><span>Distribution</span><span><a href="/distribution/pvx/">Pensamplivox Records &rarr;</a></span></li>
         </ul>
       </div>
     </section>
@@ -47,8 +48,23 @@ layout: default
       </ul>
     </section>
 
+    <section id="distribution" class="block">
+      <h2 class="label">04 &mdash; Distribution</h2>
+      <div class="about">
+        <p class="lede">
+          Some Total also distributes the catalog of Pensamplivox (PVX), a
+          scrappy little label out of Wicker Park, Chicago: {{ pvx.size }}
+          records by {{ site.data.pvx.artists.size }} artists.
+        </p>
+        <p class="buy"><a class="cta" href="/distribution/pvx/">The PVX catalog &rarr;</a></p>
+      </div>
+      <ul class="releases">
+        {% for r in pvx %}{% include distributed-card.html release=r %}{% endfor %}
+      </ul>
+    </section>
+
     <section id="contact" class="block contact">
-      <h2 class="label">04 &mdash; Contact</h2>
+      <h2 class="label">05 &mdash; Contact</h2>
       <p class="say">Booking, press, licensing or just hello:</p>
       <a class="email" href="mailto:hello@sometotal.com">hello@sometotal.com</a>
     </section>
