@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% comment %}A Pensamplivox (PVX) artist, from _data/pvx.yml. One page per artist: distribution/pvx/<slug>/index.html sets `artist:`.{% endcomment %}
+{% assign label = site.data.pvx %}
+{% assign a = label.artists | where: 'slug', page.artist | first %}
+{% assign records = site.distribution | where: 'artist', page.artist | sort: 'order' %}
+    <section class="page-head">
+      <p class="kicker"><a href="/distribution/pvx/">{{ label.name }}</a> &middot; {{ a.where }}</p>
+      <h1 class="page-title">{{ a.name }}</h1>
+      {% if a.tagline %}<p class="page-sub">{{ a.tagline }}</p>{% endif %}
+    </section>
+
+    <section class="block">
+      <h2 class="label">01 &mdash; About</h2>
+      <div class="about">
+        <div class="prose">
+          {% if a.bio %}{{ a.bio }}{% else %}<p>{{ a.name }} put out {{ records.size }} record{% if records.size != 1 %}s{% endif %} on {{ label.name }}, now distributed by Some Total.</p>{% endif %}
+        </div>
+        <aside class="artist-aside">
+        {% if a.photo %}<img class="photo" src="{{ a.photo }}" alt="{{ a.name }}">{% endif %}
+        <ul class="facts">
+          <li><span>From</span><span>{{ a.where }}</span></li>
+          <li><span>Label</span><span><a href="/distribution/pvx/">{{ label.name }}</a></span></li>
+          <li><span>Distribution</span><span>Some Total</span></li>
+          <li><span>Records</span><span>{{ records.size }}</span></li>
+          {% if a.bandcamp %}<li><span>Links</span><span><a href="{{ a.bandcamp }}">Bandcamp &rarr;</a></span></li>{% endif %}
+        </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="label">02 &mdash; Records on {{ label.short }}</h2>
+      <ul class="releases">
+        {% for r in records %}{% include distributed-card.html release=r hide_artist=true %}{% endfor %}
+      </ul>
+    </section>
