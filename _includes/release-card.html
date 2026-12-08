@@ -4,7 +4,7 @@
   <div class="meta">
     <p class="cat">{{ r.cat }}{% if r.status %} &middot; {{ r.status }}{% endif %}</p>
     <h3><a href="{{ r.url }}">{{ r.title }}</a></h3>
-    {% unless include.hide_artist %}<p class="artist"><a href="{{ a.url }}">{{ a.title }}</a></p>{% endunless %}
+    {% unless include.hide_artist %}<p class="artist"><a href="{{ a.url }}">{{ a.title }}</a>{% for slug in r.co_artists %}{% assign co = site.artists | where: 'slug', slug | first %}{% if forloop.last %} &amp; {% else %}, {% endif %}<a href="{{ co.url }}">{{ co.title }}</a>{% endfor %}</p>{% endunless %}
     <p>{{ r.type }} &middot; {{ r.date | date: '%Y' }}{% if r.edition %} &middot; {{ r.edition }}{% endif %}</p>
     <p class="links">
       <a href="{{ r.url }}">Details</a>

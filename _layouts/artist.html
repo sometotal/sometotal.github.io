@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-{% assign releases = site.releases | where: 'artist', page.slug | sort: 'cat' | reverse %}
+{% comment %}A release counts for every artist it is credited to: `artist:` or any of `co_artists:`.{% endcomment %}
+{% assign releases = '' | split: '' %}
+{% for r in site.releases %}{% if r.artist == page.slug or r.co_artists contains page.slug %}{% assign releases = releases | push: r %}{% endif %}{% endfor %}
+{% assign releases = releases | sort: 'cat' | reverse %}
+{% if page.pvx %}{% assign pvx_records = site.distribution | where: 'artist', page.pvx | sort: 'order' %}{% endif %}
 {% comment %}Only listed playlists show here. `listed: false` playlists are link-only: never shown on any page.{% endcomment %}
 {% assign lists = site.playlists | where: 'artist', page.slug | where_exp: 'p', 'p.listed == true' | sort: 'year' | reverse %}
     <section class="page-head">
@@ -24,6 +28,7 @@ layout: default
           {% if page.where %}<li><span>From</span><span>{{ page.where }}</span></li>{% endif %}
           {% for m in page.members %}<li><span>{% if forloop.first %}Members{% endif %}</span><span>{{ m }}</span></li>
           {% endfor %}
+          {% if page.pvx %}<li><span>Earlier</span><span><a href="/distribution/pvx/{{ page.pvx }}/">On {{ site.data.pvx.name }} &rarr;</a></span></li>{% endif %}
           {% for l in page.links %}<li><span>{% if forloop.first %}Links{% endif %}</span><span><a href="{{ l.url }}">{{ l.name }} &rarr;</a></span></li>
           {% endfor %}
         </ul>
@@ -37,6 +42,16 @@ layout: default
       <h2 class="label">0{{ n }} &mdash; Releases on Some Total</h2>
       <ul class="releases">
         {% for r in releases %}{% include release-card.html release=r hide_artist=true %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if pvx_records.size > 0 %}{% assign n = n | plus: 1 %}
+    <section class="block">
+      <h2 class="label">0{{ n }} &mdash; Earlier records on {{ site.data.pvx.short }}</h2>
+      <p class="say">Released on <a href="/distribution/pvx/{{ page.pvx }}/">{{ site.data.pvx.name }}</a>, now distributed by Some Total.</p>
+      <ul class="releases">
+        {% for r in pvx_records %}{% include distributed-card.html release=r hide_artist=true %}{% endfor %}
       </ul>
     </section>
     {% endif %}
