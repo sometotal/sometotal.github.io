@@ -6,7 +6,7 @@ listed: false        # true = show it on the site; false = only people with the 
 # cover: /images/playlists/discount-fireworks-drifting-north-lp.jpg
 # photo: /images/playlists/discount-fireworks-drifting-north-lp-band.jpg
 # photo_caption: "Who, where, when"
-audio: "https://discountfireworks.band/playlists/drifting-north-lp/"
+audio: "drifting-north/lp1/"
 # credits:
 #   - { role: Recorded, who: "Someone, somewhere" }
 tracks:

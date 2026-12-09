@@ -6,7 +6,7 @@ listed: true
 # cover: /images/playlists/discount-fireworks-system-and-station-in-town.jpg
 # photo: /images/playlists/discount-fireworks-system-and-station-in-town-band.jpg
 # photo_caption: "Who, where, when"
-audio: "https://discountfireworks.band/playlists/system-and-station-in-town/"
+audio: "joe-sepi/system-and-station-in-town/"
 # credits:
 #   - { role: Recorded, who: "Someone, somewhere" }
 tracks:

@@ -16,7 +16,8 @@
 //   --audio <folder or URL>    where the audio lives (default: <band>/<slug>/ under
 //                              audio_base in _config.yml)
 //   --upload                   also upload the audio to the R2 bucket with
-//                              wrangler (needs `npx wrangler login` once)
+//                              Cloudflare's cf CLI (`npm install -g cf`, then
+//                              `cf auth login` once)
 //   --bucket sometotal-audio   R2 bucket name for --upload
 //   --force                    overwrite an existing playlist file
 //
@@ -27,6 +28,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const AUDIO = /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm)$/i;
+const TYPES = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg',
+  oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', webm: 'audio/webm' };
 const COVER = /^(cover|folder|front)\.(jpe?g|png|webp)$/i;
 const ROOT = path.join(__dirname, '..');
 
@@ -190,8 +193,10 @@ if (args.upload) {
   for (const f of audioFiles) {
     const key = audio.replace(/\/?$/, '/') + f;
     console.log(`Uploading ${key}`);
-    execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `${bucket}/${key}`, '--file', path.join(dir, f), '--remote'],
-      { stdio: 'inherit' });
+    execFileSync('cf', ['r2', 'objects', 'put', key, '--bucket-name', bucket, '--file', path.join(dir, f),
+      '--content-type', TYPES[path.extname(f).slice(1).toLowerCase()] || 'application/octet-stream', '-q'],
+      { stdio: ['ignore', 'ignore', 'inherit'],
+        env: { CLOUDFLARE_ACCOUNT_ID: '4492f4ae9901798c2196e63fb131ab3d', ...process.env } });
   }
 } else if (!/^https?:/.test(audio)) {
   console.log(`Audio isn't uploaded yet. When the R2 bucket is ready, run this again with --upload,`);

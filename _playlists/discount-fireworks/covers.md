@@ -7,7 +7,7 @@ listed: false        # true = show it on the site; false = only people with the 
 # cover: /images/playlists/discount-fireworks-covers.jpg
 # photo: /images/playlists/discount-fireworks-covers-band.jpg
 # photo_caption: "Who, where, when"
-audio: "https://discountfireworks.band/playlists/covers/"
+audio: "discount-fireworks/covers/"
 # credits:
 #   - { role: Recorded, who: "Someone, somewhere" }
 tracks:

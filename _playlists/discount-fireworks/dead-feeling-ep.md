@@ -7,7 +7,7 @@ listed: false        # true = show it on the site; false = only people with the 
 # cover: /images/playlists/discount-fireworks-dead-feeling-ep.jpg
 # photo: /images/playlists/discount-fireworks-dead-feeling-ep-band.jpg
 # photo_caption: "Who, where, when"
-audio: "https://discountfireworks.band/playlists/dead-feeling-ep/"
+audio: "discount-fireworks/dead-feeling-ep/"
 # credits:
 #   - { role: Recorded, who: "Someone, somewhere" }
 tracks:
