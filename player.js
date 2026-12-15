@@ -19,7 +19,8 @@
   function clock(s) {
     if (!isFinite(s)) return '0:00';
     s = Math.floor(s);
-    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = ('0' + (s % 60)).slice(-2);
+    return h ? h + ':' + ('0' + m).slice(-2) + ':' + ss : m + ':' + ss;
   }
   function two(n) { return ('0' + n).slice(-2); }
 
