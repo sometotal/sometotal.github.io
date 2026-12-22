@@ -17,12 +17,16 @@ tracks:
   - { file: "Chaotic Neutral 260909 with Sax.mp3", title: "Chaotic Neutral", time: "3:50", note: "260909, with sax" }
   - { file: "Chaotic Neutral 261123z.mp3", title: "Chaotic Neutral", time: "4:09", note: "261123z" }
   - { file: "Eject Reject 261206z.mp3", title: "Eject Reject", time: "3:28", note: "261206z" }
+  - { file: "Eject Reject 261221z.mp3", title: "Eject Reject", time: "3:27", note: "261221z" }
   - { file: "Hana Hou 260909 with Sax.mp3", title: "Hana Hou", time: "2:22", note: "260909, with sax" }
   - { file: "Hana Hou 261123z.mp3", title: "Hana Hou", time: "2:26", note: "261123z" }
   - { file: "Keep Getting Tired 261206z.mp3", title: "Keep Getting Tired", time: "3:33", note: "261206z" }
+  - { file: "Keep Getting Tired 261221z.mp3", title: "Keep Getting Tired", time: "3:28", note: "261221z" }
   - { file: "Modern Dance 240902z.mp3", title: "Modern Dance", time: "4:20", note: "240902z" }
   - { file: "Slow Burn 261206z.mp3", title: "Slow Burn", time: "4:11", note: "261206z" }
+  - { file: "Slow Burn 261221z.mp3", title: "Slow Burn", time: "4:20", note: "261221z" }
   - { file: "Slow Burn original.mp3", title: "Slow Burn original", time: "3:02" }
   - { file: "Totally Wrong  2025-03-12-200442.mp3", title: "Totally Wrong", time: "7:19", note: "2025-03-12-200442" }
+  - { file: "Totally Wrong 261221z.mp3", title: "Totally Wrong", time: "5:48", note: "261221z" }
   - { file: "Tried to Provide 240902z.mp3", title: "Tried to Provide", time: "2:36", note: "240902z" }
 ---
